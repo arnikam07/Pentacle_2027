@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pentacle 2027 | Refuse to Lose</title>
+    <title>Intracollege Pentacle 2027 | Refuse to Lose</title>
     <meta
       name="description"
-      content="Intra-College Pentacle 2027, 16 and 17 January."
+      content="Intracollege Pentacle 2027, 16 and 17 January 2027 at MKSSS's Cummins College of Engineering for Women, Pune."
     />
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700;1,900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=final" />
+    <link rel="stylesheet" href="css/style.css?v=2027" />
   </head>
   <body>
     <div class="intro" id="intro">
@@ -25,18 +25,22 @@
     </div>
     <div class="progress" id="progress"></div>
 
+    <!-- Top Institutional Bar -->
     <div class="college-bar">
       <img src="assets/images/logos/mksss.png" alt="MKSSS logo" />
       <p>
-        <small>MKSSS's</small>Cummins College of Engineering for Women, Pune
+        <small>MKSSS's</small>
+        Cummins College of Engineering for Women, Pune
       </p>
       <img src="assets/images/logos/cummins.png" alt="Cummins College logo" />
     </div>
 
+    <!-- Sticky Navigation -->
     <header class="nav">
-      <a class="brand" href="#home"
-        ><img src="assets/images/logos/pentacle.png" alt="" />PENTACLE</a
-      >
+      <a class="brand" href="#home">
+        <img src="assets/images/logos/pentacle.png" alt="Pentacle logo" />
+        <span>PENTACLE 2027</span>
+      </a>
       <button
         class="menu-btn"
         id="menuBtn"
@@ -55,61 +59,110 @@
     </header>
 
     <main>
+      <!-- Hero Section -->
       <section class="hero" id="home">
-        <div class="glow" aria-hidden="true"></div>
-        <div class="emblem" id="emblem">
-          <svg class="ring-text" viewBox="0 0 400 400" aria-hidden="true">
-            <path
-              id="circle"
-              d="M200 200m-176 0a176 176 0 11352 0a176 176 0 11-352 0"
-            />
-            <text>
-              <textPath href="#circle" textLength="1096">
-                SHEKRU ◆ REFUSE TO LOSE ◆ PENTACLE 2027 ◆ 16 – 17 JANUARY ◆
-              </textPath>
-            </text>
-          </svg>
-          <div class="disc">
-            <img src="assets/images/mascot.svg" alt="Shekru, the mascot" />
+        <div class="hero-ribbons" aria-hidden="true">
+          <span class="ribbon ribbon-gold"></span>
+          <span class="ribbon ribbon-pink"></span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>
+              <span class="title-sub">INTRACOLLEGE</span>
+              <span class="title-main">PENTACLE</span>
+              <span class="title-year">2027</span>
+            </h1>
+            <p class="slogan">REFUSE TO LOSE</p>
+            <div class="date-badge">16 &amp; 17 January 2027</div>
+
+            <div class="countdown" aria-label="Countdown to Pentacle 2027">
+              <div><b data-unit="days">00</b><small>days</small></div>
+              <div><b data-unit="hours">00</b><small>hours</small></div>
+              <div><b data-unit="mins">00</b><small>minutes</small></div>
+              <div><b data-unit="secs">00</b><small>seconds</small></div>
+            </div>
+
+            <a class="btn-hero" href="#sports">Pick your sport</a>
+          </div>
+
+          <div class="hero-mascot" id="emblem">
+            <div class="mascot-ring">
+              <img
+                src="assets/images/mascot.png"
+                alt="Shekru, the Pentacle 2027 mascot"
+                onerror="
+                  if (!this.dataset.fb) {
+                    this.dataset.fb = '1';
+                    this.src = 'assets/images/mascot.svg';
+                  }
+                "
+              />
+            </div>
           </div>
         </div>
-        <p class="kicker">Intra-College Sports Festival</p>
-        <h1>PENTACLE <span>2027</span></h1>
-        <p class="slogan">Refuse to Lose</p>
-        <p class="date">16 &amp; 17 January 2027</p>
-        <div class="countdown">
-          <div><b data-unit="days">00</b><small>Days</small></div>
-          <div><b data-unit="hours">00</b><small>Hours</small></div>
-          <div><b data-unit="mins">00</b><small>Minutes</small></div>
-          <div><b data-unit="secs">00</b><small>Seconds</small></div>
-        </div>
-        <a class="btn btn-solid" href="#sports">Explore sports</a>
       </section>
 
+      <!-- Bold Ribbon Ticker -->
       <div class="ticker" aria-hidden="true">
-        <div>
-          <span
-            >THROWBALL ◆ DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆ THROWBALL ◆
-            DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆&nbsp;</span
-          >
-          <span
-            >THROWBALL ◆ DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆ THROWBALL ◆
-            DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆&nbsp;</span
-          >
+        <div class="ticker-track">
+          <span>
+            BADMINTON ✦ THROWBALL ✦ DODGEBALL ✦ CRICKET ✦ YOGA ✦ BADMINTON ✦
+            THROWBALL ✦ DODGEBALL ✦ CRICKET ✦ YOGA ✦&nbsp;
+          </span>
+          <span>
+            BADMINTON ✦ THROWBALL ✦ DODGEBALL ✦ CRICKET ✦ YOGA ✦ BADMINTON ✦
+            THROWBALL ✦ DODGEBALL ✦ CRICKET ✦ YOGA ✦&nbsp;
+          </span>
         </div>
       </div>
 
-      <section class="section" id="sports">
+      <!-- Sports Catalogue (Multi-Color Glowing Cards with Dedicated Sport Logos) -->
+      <section class="section arena-bg" id="sports">
         <div class="head">
-          <span>Five games, two days</span>
-          <h2>Sports Catalogue</h2>
+          <h2>SPORTS CATALOGUE</h2>
+          <p>Five games across two days. Read the rulebook, then register.</p>
         </div>
+
         <div class="cards">
-          <article class="card" style="--c: #ff7a1a; --anim: spin">
+          <!-- 01: Throwball -->
+          <article class="card" style="--c: #ff7a1a">
             <div class="card-inner">
-              <span class="num">01</span>
-              <div class="icon" aria-hidden="true">🏐</div>
-              <h3>Throwball</h3>
+              <span class="card-num">01</span>
+              <div class="sport-badge" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <defs>
+                    <radialGradient id="tbBall" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#ffd5a6" />
+                      <stop offset="55%" stop-color="#ff7a1a" />
+                      <stop offset="100%" stop-color="#8c2d00" />
+                    </radialGradient>
+                  </defs>
+                  <circle
+                    cx="51"
+                    cy="49"
+                    r="27"
+                    fill="url(#tbBall)"
+                    stroke="#fff3e0"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M29 29c12 8 18 20 18 40M73 29c-12 8-18 20-18 40M24 49h54"
+                    fill="none"
+                    stroke="#240b00"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M14 34c5-4 10-5 15-5M12 45c5-2 9-2 13-2M16 56c4-2 8-2 11-1"
+                    fill="none"
+                    stroke="#ffc928"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>THROWBALL</h3>
               <p>
                 Quick hands, sharp throws and a team that never lets the ball
                 touch the floor.
@@ -119,24 +172,69 @@
                   class="btn btn-line"
                   href="assets/rulebooks/rulebook.pdf"
                   download
-                  >Rulebook ↓</a
+                  >Rulebook</a
                 >
-                <!-- REGISTER LINK: replace #sports with your Throwball form link -->
                 <a
                   class="btn btn-solid register"
                   data-sport="Throwball"
                   href="https://forms.gle/jNik9fhopsQXgqkbA"
-                  >Register →</a
+                  target="_blank"
+                  rel="noopener"
+                  >Register</a
                 >
               </div>
             </div>
           </article>
 
-          <article class="card" style="--c: #ff3d6e; --anim: dodge">
+          <!-- 02: Dodgeball -->
+          <article class="card" style="--c: #ff3d6e">
             <div class="card-inner">
-              <span class="num">02</span>
-              <div class="icon" aria-hidden="true">🔴</div>
-              <h3>Dodgeball</h3>
+              <span class="card-num">02</span>
+              <div class="sport-badge" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <defs>
+                    <radialGradient id="dbBall" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#ffa6bd" />
+                      <stop offset="55%" stop-color="#ff3d6e" />
+                      <stop offset="100%" stop-color="#750626" />
+                    </radialGradient>
+                  </defs>
+                  <circle
+                    cx="51"
+                    cy="49"
+                    r="27"
+                    fill="url(#dbBall)"
+                    stroke="#ffe8ee"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="51"
+                    cy="49"
+                    r="17"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="2.2"
+                    stroke-dasharray="7 5"
+                    opacity="0.85"
+                  />
+                  <circle
+                    cx="51"
+                    cy="49"
+                    r="8"
+                    fill="none"
+                    stroke="#ffc928"
+                    stroke-width="2.8"
+                  />
+                  <circle cx="51" cy="49" r="3" fill="#ffffff" />
+                  <path
+                    d="M14 40l10-3M13 50l11-1M16 59l9-4"
+                    stroke="#ffc928"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>DODGEBALL</h3>
               <p>
                 Duck, dive, strike back. The last player standing takes the
                 glory.
@@ -146,24 +244,75 @@
                   class="btn btn-line"
                   href="assets/rulebooks/rulebook.pdf"
                   download
-                  >Rulebook ↓</a
+                  >Rulebook</a
                 >
-                <!-- REGISTER LINK: replace #sports with your Dodgeball form link -->
                 <a
                   class="btn btn-solid register"
                   data-sport="Dodgeball"
                   href="https://forms.gle/HQegB7yvYTobYJCTA"
-                  >Register →</a
+                  target="_blank"
+                  rel="noopener"
+                  >Register</a
                 >
               </div>
             </div>
           </article>
 
-          <article class="card" style="--c: #b6ff3b; --anim: swing">
+          <!-- 03: Cricket -->
+          <article class="card" style="--c: #b6ff3b">
             <div class="card-inner">
-              <span class="num">03</span>
-              <div class="icon" aria-hidden="true">🏏</div>
-              <h3>Cricket</h3>
+              <span class="card-num">03</span>
+              <div class="sport-badge" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <defs>
+                    <linearGradient
+                      id="crBat"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stop-color="#eeffb8" />
+                      <stop offset="55%" stop-color="#b6ff3b" />
+                      <stop offset="100%" stop-color="#4d8200" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M62 17l13 13-8 8-13-13z"
+                    fill="#ffc928"
+                    stroke="#1a2e00"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M57 28l10 10L33 72c-4 4-10 4-14 0s-4-10 0-14z"
+                    fill="url(#crBat)"
+                    stroke="#1a2e00"
+                    stroke-width="2.4"
+                  />
+                  <path
+                    d="M40 45l11 11M29 56l11 11"
+                    stroke="#1a2e00"
+                    stroke-width="2"
+                    opacity="0.6"
+                  />
+                  <circle
+                    cx="73"
+                    cy="62"
+                    r="10"
+                    fill="#ff3d6e"
+                    stroke="#ffe6ed"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M67 56c5 5 8 8 12 12"
+                    fill="none"
+                    stroke="#ffd4df"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>CRICKET</h3>
               <p>
                 Big hits, tight overs and last-ball drama. Bring your squad and
                 your nerve.
@@ -173,24 +322,66 @@
                   class="btn btn-line"
                   href="assets/rulebooks/rulebook.pdf"
                   download
-                  >Rulebook ↓</a
+                  >Rulebook</a
                 >
-                <!-- REGISTER LINK: replace #sports with your Cricket form link -->
                 <a
                   class="btn btn-solid register"
                   data-sport="Cricket"
                   href="https://forms.gle/AEy2XJaAvHpwiou56"
-                  >Register →</a
+                  target="_blank"
+                  rel="noopener"
+                  >Register</a
                 >
               </div>
             </div>
           </article>
 
-          <article class="card" style="--c: #a77bff; --anim: breathe-i">
+          <!-- 04: Yoga -->
+          <article class="card" style="--c: #a77bff">
             <div class="card-inner">
-              <span class="num">04</span>
-              <div class="icon" aria-hidden="true">🧘</div>
-              <h3>Yoga</h3>
+              <span class="card-num">04</span>
+              <div class="sport-badge" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <defs>
+                    <linearGradient
+                      id="ygAura"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stop-color="#e4d6ff" />
+                      <stop offset="55%" stop-color="#a77bff" />
+                      <stop offset="100%" stop-color="#4c20ba" />
+                    </linearGradient>
+                  </defs>
+                  <circle
+                    cx="48"
+                    cy="48"
+                    r="30"
+                    fill="none"
+                    stroke="#ffc928"
+                    stroke-width="2"
+                    stroke-dasharray="5 5"
+                    opacity="0.7"
+                  />
+                  <circle cx="48" cy="25" r="7.5" fill="#ffc928" />
+                  <path
+                    d="M48 35c-9 0-15 6-18 15l10 5 8-6 8 6 10-5c-3-9-9-15-18-15Z"
+                    fill="url(#ygAura)"
+                    stroke="#f3ecff"
+                    stroke-width="1.6"
+                  />
+                  <path
+                    d="M24 64c6-5 15-7 24-7s18 2 24 7"
+                    fill="none"
+                    stroke="#e4d6ff"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>YOGA</h3>
               <p>
                 Balance, breath and control. Show how strong stillness can be.
               </p>
@@ -199,38 +390,86 @@
                   class="btn btn-line"
                   href="assets/rulebooks/rulebook.pdf"
                   download
-                  >Rulebook ↓</a
+                  >Rulebook</a
                 >
-                <!-- REGISTER LINK: replace #sports with your Yoga form link -->
                 <a
                   class="btn btn-solid register"
                   data-sport="Yoga"
                   href="https://forms.gle/aG6o61b8Eki8CvD29"
-                  >Register →</a
+                  target="_blank"
+                  rel="noopener"
+                  >Register</a
                 >
               </div>
             </div>
           </article>
 
-          <article class="card" style="--c: #29e0ff; --anim: smash">
+          <!-- 05: Badminton -->
+          <article class="card" style="--c: #29e0ff">
             <div class="card-inner">
-              <span class="num">05</span>
-              <div class="icon" aria-hidden="true">🏸</div>
-              <h3>Badminton</h3>
+              <span class="card-num">05</span>
+              <div class="sport-badge" aria-hidden="true">
+                <svg viewBox="0 0 96 96">
+                  <defs>
+                    <linearGradient
+                      id="bmFrame"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stop-color="#c4f8ff" />
+                      <stop offset="55%" stop-color="#29e0ff" />
+                      <stop offset="100%" stop-color="#00769e" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M20 76l26-26"
+                    stroke="#ffc928"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="56"
+                    cy="40"
+                    rx="15"
+                    ry="20"
+                    transform="rotate(-45 56 40)"
+                    fill="rgba(41,224,255,0.18)"
+                    stroke="url(#bmFrame)"
+                    stroke-width="3.4"
+                  />
+                  <path
+                    d="M47 31l18 18M50 49l18-18M45 40h22"
+                    stroke="#c4f8ff"
+                    stroke-width="1.5"
+                    opacity="0.75"
+                  />
+                  <circle cx="74" cy="21" r="5.5" fill="#ffffff" />
+                  <path
+                    d="M70 25l-9 13M78 25l-5 15"
+                    stroke="#29e0ff"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <h3>BADMINTON</h3>
               <p>Smashes, drops and rallies that leave everyone breathless.</p>
               <div class="actions">
                 <a
                   class="btn btn-line"
                   href="assets/rulebooks/rulebook.pdf"
                   download
-                  >Rulebook ↓</a
+                  >Rulebook</a
                 >
-                <!-- REGISTER LINK: replace #sports with your Badminton form link -->
                 <a
                   class="btn btn-solid register"
                   data-sport="Badminton"
                   href="https://forms.gle/4Mx8nVfR6GerCUSR8"
-                  >Register →</a
+                  target="_blank"
+                  rel="noopener"
+                  >Register</a
                 >
               </div>
             </div>
@@ -238,154 +477,276 @@
         </div>
       </section>
 
+      <!-- Past Pentacle Full-Screen Auto-Moving Carousel -->
       <section class="section" id="gallery">
         <div class="head">
-          <span>Moments we remember</span>
-          <h2>Past Pentacle</h2>
+          <h2>PENTACLE AT A GLANCE</h2>
+          <p>Moments from earlier editions. Tap any photo to enlarge it.</p>
         </div>
-        <div class="gallery">
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-1.svg"
-              alt="Past Pentacle photo 1"
-            />
-          </button>
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-2.svg"
-              alt="Past Pentacle photo 2"
-            />
-          </button>
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-3.svg"
-              alt="Past Pentacle photo 3"
-            />
-          </button>
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-4.svg"
-              alt="Past Pentacle photo 4"
-            />
-          </button>
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-5.svg"
-              alt="Past Pentacle photo 5"
-            />
-          </button>
-          <button class="shot" type="button">
-            <img
-              src="assets/images/gallery/photo-6.svg"
-              alt="Past Pentacle photo 6"
-            />
-          </button>
+
+        <div class="carousel-wrap" id="galleryWrap">
+          <div class="carousel-track" id="galleryTrack">
+            <div class="carousel-group">
+              <button class="shot up" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-1.svg"
+                    alt="Past Pentacle highlight 1"
+                  />
+                </span>
+              </button>
+              <button class="shot down" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-2.svg"
+                    alt="Past Pentacle highlight 2"
+                  />
+                </span>
+              </button>
+              <button class="shot up" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-3.svg"
+                    alt="Past Pentacle highlight 3"
+                  />
+                </span>
+              </button>
+              <button class="shot down" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-4.svg"
+                    alt="Past Pentacle highlight 4"
+                  />
+                </span>
+              </button>
+              <button class="shot up" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-5.svg"
+                    alt="Past Pentacle highlight 5"
+                  />
+                </span>
+              </button>
+              <button class="shot down" type="button">
+                <span class="shot-frame">
+                  <img
+                    src="assets/images/gallery/photo-6.svg"
+                    alt="Past Pentacle highlight 6"
+                  />
+                </span>
+              </button>
+            </div>
+
+            <div class="carousel-group" aria-hidden="true">
+              <button class="shot up" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-1.svg" alt="" />
+                </span>
+              </button>
+              <button class="shot down" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-2.svg" alt="" />
+                </span>
+              </button>
+              <button class="shot up" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-3.svg" alt="" />
+                </span>
+              </button>
+              <button class="shot down" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-4.svg" alt="" />
+                </span>
+              </button>
+              <button class="shot up" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-5.svg" alt="" />
+                </span>
+              </button>
+              <button class="shot down" type="button" tabindex="-1">
+                <span class="shot-frame">
+                  <img src="assets/images/gallery/photo-6.svg" alt="" />
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="panel">
+      <!-- Sports Panel with Stadium Lighting, Gold Role Banners & Side Vertical Tags -->
+      <section class="section arena-bg" id="panel">
         <div class="head">
-          <span>The people behind the games</span>
-          <h2>Sports Panel</h2>
+          <h2>SPORTS PANEL</h2>
+          <p>The people behind the games.</p>
         </div>
+
+        <!-- Tier 1: Faculty Director -->
         <div class="people">
-          <figure class="person">
-            <div class="photo">
-              <img
-                src="assets/images/team/anjushreemaam.jpeg"
-                alt="Faculty Name"
-              />
-            </div>
-            <figcaption>
-              <b>Dr. Anjushree Aujustine Ma'am</b
-              ><span>Director of Physical Education and Sports</span>
+          <figure class="panel-card">
+            <figcaption class="card-name">
+              DR. ANJUSHREE AUJUSTINE MA'AM
             </figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img
+                  src="assets/images/team/anjushreemaam.jpeg"
+                  alt="Dr. Anjushree Aujustine Ma'am"
+                />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
+            </div>
+            <div class="role-banner">
+              Director of Physical Education and Sports
+            </div>
           </figure>
         </div>
-        <div class="line"></div>
+
+        <div class="tier-line" aria-hidden="true"></div>
+
+        <!-- Tier 2: Sports Secretary -->
         <div class="people">
-          <figure class="person">
-            <div class="photo">
-              <img src="assets/images/team/ananya.jpeg" alt="Secretary Name" />
+          <figure class="panel-card">
+            <figcaption class="card-name">ANANYA NAMDE</figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img src="assets/images/team/ananya.jpeg" alt="Ananya Namde" />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
             </div>
-            <figcaption>
-              <b>Ananya Namde</b><span>Sports Secretary</span>
-            </figcaption>
+            <div class="role-banner">Sports Secretary</div>
           </figure>
         </div>
-        <div class="line"></div>
+
+        <div class="tier-line" aria-hidden="true"></div>
+
+        <!-- Tier 3: Assistant Sports Secretaries -->
         <div class="people four">
-          <figure class="person">
-            <div class="photo">
-              <img src="assets/images/team/siddhi.jpeg" alt="Member One" />
+          <figure class="panel-card">
+            <figcaption class="card-name">SIDDHI BALAPURE</figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img
+                  src="assets/images/team/siddhi.jpeg"
+                  alt="Siddhi Balapure"
+                />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
             </div>
-            <figcaption>
-              <b>Siddhi Balapure</b><span>Assistant Sports Secretary</span>
-            </figcaption>
+            <div class="role-banner">Assistant Sports Secretary</div>
           </figure>
-          <figure class="person">
-            <div class="photo">
-              <img src="assets/images/team/dummy.svg" alt="Member Two" />
+
+          <figure class="panel-card">
+            <figcaption class="card-name">GEETANJALI NAWALE</figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img
+                  src="assets/images/team/dummy.svg"
+                  alt="Geetanjali Nawale"
+                />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
             </div>
-            <figcaption>
-              <b>Geetanjali Nawale</b><span>Assistant Sports Secretary</span>
-            </figcaption>
+            <div class="role-banner">Assistant Sports Secretary</div>
           </figure>
-          <figure class="person">
-            <div class="photo">
-              <img src="assets/images/team/dummy.svg" alt="Member Three" />
+
+          <figure class="panel-card">
+            <figcaption class="card-name">SRUSHTI JADHAV</figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img src="assets/images/team/dummy.svg" alt="Srushti Jadhav" />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
             </div>
-            <figcaption>
-              <b>Srushti Jadhav</b><span>Assistant Sports Secretary</span>
-            </figcaption>
+            <div class="role-banner">Assistant Sports Secretary</div>
           </figure>
-          <figure class="person">
-            <div class="photo">
-              <img src="assets/images/team/dummy.svg" alt="Member Four" />
+
+          <figure class="panel-card">
+            <figcaption class="card-name">ALFIYA SAYYED</figcaption>
+            <div class="card-stage">
+              <span class="side-tag left" aria-hidden="true"
+                >REFUSE TO LOSE</span
+              >
+              <div class="photo">
+                <img src="assets/images/team/dummy.svg" alt="Alfiya Sayyed" />
+              </div>
+              <span class="side-tag right" aria-hidden="true"
+                >PENTACLE 2027</span
+              >
             </div>
-            <figcaption>
-              <b>Alfiya Sayyed</b><span>Assistant Sports Secretary</span>
-            </figcaption>
+            <div class="role-banner">Assistant Sports Secretary</div>
           </figure>
         </div>
       </section>
 
-      <section class="section" id="web">
+      <!-- Website Team (Circular Glow Portraits) -->
+      <section class="section arena-bg" id="web">
         <div class="head">
-          <span>Designed and developed by</span>
-          <h2>Website Team</h2>
+          <h2>WEBSITE TEAM</h2>
+          <p>Designed and developed by</p>
         </div>
-        <div class="people">
-          <figure class="person">
-            <div class="photo">
+
+        <div class="web-team">
+          <figure class="web-person">
+            <div class="circle-photo">
               <img
                 src="assets/images/team/vaishnavi.jpeg"
                 alt="Vaishnavi Ahire"
               />
             </div>
             <figcaption>
-              <b>Vaishnavi Ahire</b><span>Technical Secretary</span>
+              <b>Vaishnavi Ahire</b>
+              <span>Technical Secretary</span>
             </figcaption>
           </figure>
-          <figure class="person">
-            <div class="photo">
+
+          <figure class="web-person">
+            <div class="circle-photo">
               <img src="assets/images/team/anagha.jpeg" alt="Anagha Nikam" />
             </div>
             <figcaption>
-              <b>Anagha Nikam</b><span>Cultural Secretary</span>
+              <b>Anagha Nikam</b>
+              <span>Cultural Secretary</span>
             </figcaption>
           </figure>
         </div>
       </section>
     </main>
 
+    <!-- Footer -->
     <footer>
+      <div class="footer-accent" aria-hidden="true"></div>
       <div class="foot">
         <div class="foot-id">
           <img src="assets/images/logos/pentacle.png" alt="Pentacle logo" />
           <p>
-            <b>PENTACLE 2027</b>MKSSS's Cummins College of Engineering for
-            Women<br />Karve Nagar, Pune
+            <b>PENTACLE 2027</b>
+            MKSSS's Cummins College of Engineering for Women<br />
+            Karve Nagar, Pune
           </p>
         </div>
         <div class="socials">
@@ -394,27 +755,30 @@
             target="_blank"
             rel="noopener"
             aria-label="College website"
-            ><img src="assets/images/icons/website.png" alt=""
-          /></a>
+          >
+            <img src="assets/images/icons/website.png" alt="College website" />
+          </a>
           <a
             href="https://www.instagram.com/pentacle_cummins/"
             target="_blank"
             rel="noopener"
             aria-label="Instagram"
-            ><img src="assets/images/icons/instagram.png" alt=""
-          /></a>
-          <a href="mailto:pentacle@cumminscollege.in" aria-label="Email"
-            ><img src="assets/images/icons/gmail.png" alt=""
-          /></a>
+          >
+            <img src="assets/images/icons/instagram.png" alt="Instagram" />
+          </a>
+          <a href="mailto:pentacle@cumminscollege.in" aria-label="Email">
+            <img src="assets/images/icons/gmail.png" alt="Email" />
+          </a>
         </div>
       </div>
       <p class="copy">© 2027 Pentacle | All Rights Reserved</p>
     </footer>
 
     <dialog id="lightbox">
-      <button type="button" aria-label="Close">&times;</button><img alt="" />
+      <button type="button" aria-label="Close">&times;</button>
+      <img alt="" />
     </dialog>
     <div class="toast" id="toast" role="status"></div>
-    <script src="js/main.js?v=final"></script>
+    <script src="js/main.js?v=2027"></script>
   </body>
 </html>
