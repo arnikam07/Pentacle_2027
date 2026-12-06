@@ -159,3 +159,32 @@ if (!calm && matchMedia("(hover: hover)").matches) {
   );
   $$(".card").forEach((c) => mid.observe(c));
 }
+
+// Parallax for floating bolts / splats (v2028)
+if (!calm) {
+  const bits = [...$$(".deco .d")].map((el, i) => ({
+    el,
+    s: [0.08, -0.1, 0.05, -0.06][i % 4],
+    sec: el.closest("section"),
+  }));
+  let busy = false;
+  const move = () => {
+    busy = false;
+    bits.forEach(({ el, s, sec }) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      el.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * s}px`;
+    });
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!busy) {
+        busy = true;
+        requestAnimationFrame(move);
+      }
+    },
+    { passive: true },
+  );
+  move();
+}

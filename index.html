@@ -13,9 +13,28 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,700;1,900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=2027" />
+    <link rel="stylesheet" href="css/style.css?v=2035" />
   </head>
   <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="bolt" viewBox="0 0 100 200">
+        <path d="M62 0 8 112h40L28 200 94 74H56z" />
+      </symbol>
+      <symbol id="splat" viewBox="0 0 120 120">
+        <path
+          d="M60 8c10 14 22 8 30 20 6 10 20 8 22 22 2 12-10 18-8 30 2 14-14 22-26 20-10-2-14 12-28 10-14-2-14-16-24-22C14 80 4 70 10 56c6-12 0-22 12-32 10-8 20-2 28-12 4-4 8-4 10-4z"
+        />
+        <circle cx="108" cy="16" r="7" />
+        <circle cx="16" cy="104" r="6" />
+        <circle cx="6" cy="22" r="4" />
+        <circle cx="114" cy="96" r="4" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 100 100">
+        <polygon
+          points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35"
+        />
+      </symbol>
+    </svg>
     <div class="intro" id="intro">
       <video id="introVideo" muted playsinline preload="auto"></video>
       <div class="intro-btns">
@@ -61,6 +80,13 @@
     <main>
       <!-- Hero Section -->
       <section class="hero" id="home">
+        <div class="deco" aria-hidden="true">
+          <svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#splat" /></svg
+          ><svg class="d"><use href="#splat" /></svg>
+        </div>
+
         <div class="hero-ribbons" aria-hidden="true">
           <span class="ribbon ribbon-gold"></span>
           <span class="ribbon ribbon-pink"></span>
@@ -88,6 +114,7 @@
 
           <div class="hero-mascot" id="emblem">
             <div class="mascot-ring">
+              <span class="bubble hero-bubble">Refuse to lose!</span>
               <img
                 src="assets/images/mascot.png"
                 alt="Shekru, the Pentacle 2027 mascot"
@@ -117,8 +144,34 @@
         </div>
       </div>
 
+      <div class="ticker ticker-2" aria-hidden="true">
+        <div class="ticker-track">
+          <span
+            >REFUSE TO LOSE ✦ GIVE IT ALL ✦ PLAY LOUD ✦ REFUSE TO LOSE ✦ GIVE IT
+            ALL ✦ PLAY LOUD ✦ REFUSE TO LOSE ✦ GIVE IT ALL ✦ PLAY LOUD
+            ✦&nbsp;</span
+          >
+          <span
+            >REFUSE TO LOSE ✦ GIVE IT ALL ✦ PLAY LOUD ✦ REFUSE TO LOSE ✦ GIVE IT
+            ALL ✦ PLAY LOUD ✦ REFUSE TO LOSE ✦ GIVE IT ALL ✦ PLAY LOUD
+            ✦&nbsp;</span
+          >
+        </div>
+      </div>
+
       <!-- Sports Catalogue (Multi-Color Glowing Cards with Dedicated Sport Logos) -->
-      <section class="section arena-bg" id="sports">
+      <section class="section arena-bg" id="sports" data-word="SPORTS">
+        <div class="deco" aria-hidden="true">
+          <svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#splat" /></svg
+          ><svg class="d"><use href="#splat" /></svg>
+        </div>
+        <div class="peek r" aria-hidden="true">
+          <span class="bubble">Pick your game!</span
+          ><img src="assets/images/mascot.png" alt="" loading="lazy" />
+        </div>
+
         <div class="head">
           <h2>SPORTS CATALOGUE</h2>
           <p>Five games across two days. Read the rulebook, then register.</p>
@@ -132,33 +185,68 @@
               <div class="sport-badge" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
                   <defs>
-                    <radialGradient id="tbBall" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#ffd5a6" />
-                      <stop offset="55%" stop-color="#ff7a1a" />
-                      <stop offset="100%" stop-color="#8c2d00" />
+                    <radialGradient id="tb1" cx="36%" cy="30%" r="75%">
+                      <stop offset="0" stop-color="#fff8ec" />
+                      <stop offset=".55" stop-color="#f3dfbf" />
+                      <stop offset="1" stop-color="#b98c5a" />
                     </radialGradient>
+                    <linearGradient id="tb2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffa347" />
+                      <stop offset="1" stop-color="#d4500a" />
+                    </linearGradient>
+                    <clipPath id="tbc">
+                      <circle cx="48" cy="46" r="33" />
+                    </clipPath>
                   </defs>
+                  <ellipse
+                    cx="48"
+                    cy="84"
+                    rx="26"
+                    ry="4"
+                    fill="#000"
+                    opacity=".35"
+                  />
+                  <circle cx="48" cy="46" r="33" fill="url(#tb1)" />
+                  <g clip-path="url(#tbc)" fill="none" stroke-linecap="round">
+                    <path
+                      d="M48 46C46 32 52 20 66 12"
+                      stroke="url(#tb2)"
+                      stroke-width="7"
+                    />
+                    <path
+                      d="M48 46C60 52 66 64 66 80"
+                      stroke="url(#tb2)"
+                      stroke-width="7"
+                    />
+                    <path
+                      d="M48 46C36 50 24 48 14 38"
+                      stroke="url(#tb2)"
+                      stroke-width="7"
+                    />
+                    <path
+                      d="M44 14C38 24 38 36 44 42M70 60C62 58 56 54 54 50M18 54C26 52 32 54 36 58"
+                      stroke="#7a4a1c"
+                      stroke-width="1.2"
+                      opacity=".55"
+                    />
+                  </g>
                   <circle
-                    cx="51"
-                    cy="49"
-                    r="27"
-                    fill="url(#tbBall)"
-                    stroke="#fff3e0"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M29 29c12 8 18 20 18 40M73 29c-12 8-18 20-18 40M24 49h54"
+                    cx="48"
+                    cy="46"
+                    r="33"
                     fill="none"
-                    stroke="#240b00"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
+                    stroke="#5a2e0a"
+                    stroke-width="1.6"
+                    opacity=".6"
                   />
-                  <path
-                    d="M14 34c5-4 10-5 15-5M12 45c5-2 9-2 13-2M16 56c4-2 8-2 11-1"
-                    fill="none"
-                    stroke="#ffc928"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
+                  <ellipse
+                    cx="36"
+                    cy="30"
+                    rx="9"
+                    ry="5"
+                    fill="#fff"
+                    opacity=".45"
+                    transform="rotate(-35 36 30)"
                   />
                 </svg>
               </div>
@@ -193,45 +281,45 @@
               <div class="sport-badge" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
                   <defs>
-                    <radialGradient id="dbBall" cx="35%" cy="30%" r="70%">
-                      <stop offset="0%" stop-color="#ffa6bd" />
-                      <stop offset="55%" stop-color="#ff3d6e" />
-                      <stop offset="100%" stop-color="#750626" />
+                    <radialGradient id="db1" cx="34%" cy="28%" r="80%">
+                      <stop offset="0" stop-color="#ff9db5" />
+                      <stop offset=".35" stop-color="#ff3d6e" />
+                      <stop offset="1" stop-color="#6d0825" />
                     </radialGradient>
                   </defs>
-                  <circle
-                    cx="51"
-                    cy="49"
-                    r="27"
-                    fill="url(#dbBall)"
-                    stroke="#ffe8ee"
-                    stroke-width="2"
+                  <ellipse
+                    cx="48"
+                    cy="85"
+                    rx="27"
+                    ry="4.5"
+                    fill="#000"
+                    opacity=".4"
                   />
-                  <circle
-                    cx="51"
-                    cy="49"
-                    r="17"
+                  <circle cx="48" cy="46" r="34" fill="url(#db1)" />
+                  <g
                     fill="none"
-                    stroke="#ffffff"
-                    stroke-width="2.2"
-                    stroke-dasharray="7 5"
-                    opacity="0.85"
-                  />
-                  <circle
-                    cx="51"
-                    cy="49"
-                    r="8"
-                    fill="none"
-                    stroke="#ffc928"
-                    stroke-width="2.8"
-                  />
-                  <circle cx="51" cy="49" r="3" fill="#ffffff" />
-                  <path
-                    d="M14 40l10-3M13 50l11-1M16 59l9-4"
-                    stroke="#ffc928"
-                    stroke-width="2.6"
+                    stroke="#5a0620"
+                    stroke-width="1.6"
+                    opacity=".55"
                     stroke-linecap="round"
+                  >
+                    <path d="M16 38C32 48 64 48 80 38" />
+                    <path d="M16 56C32 66 64 66 80 56" />
+                    <path
+                      d="M48 12C38 30 38 62 48 80M48 12C58 30 58 62 48 80"
+                      opacity=".6"
+                    />
+                  </g>
+                  <ellipse
+                    cx="34"
+                    cy="28"
+                    rx="11"
+                    ry="6"
+                    fill="#fff"
+                    opacity=".55"
+                    transform="rotate(-38 34 28)"
                   />
+                  <circle cx="64" cy="64" r="3" fill="#fff" opacity=".18" />
                 </svg>
               </div>
               <h3>DODGEBALL</h3>
@@ -265,50 +353,87 @@
               <div class="sport-badge" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
                   <defs>
-                    <linearGradient
-                      id="crBat"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stop-color="#eeffb8" />
-                      <stop offset="55%" stop-color="#b6ff3b" />
-                      <stop offset="100%" stop-color="#4d8200" />
+                    <linearGradient id="cb1" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#f2cf94" />
+                      <stop offset=".5" stop-color="#e2b46c" />
+                      <stop offset="1" stop-color="#b98443" />
                     </linearGradient>
+                    <radialGradient id="cb2" cx="35%" cy="30%" r="75%">
+                      <stop offset="0" stop-color="#ff8a80" />
+                      <stop offset=".45" stop-color="#d11a2a" />
+                      <stop offset="1" stop-color="#5c0610" />
+                    </radialGradient>
                   </defs>
-                  <path
-                    d="M62 17l13 13-8 8-13-13z"
-                    fill="#ffc928"
-                    stroke="#1a2e00"
-                    stroke-width="2"
+                  <ellipse
+                    cx="50"
+                    cy="86"
+                    rx="30"
+                    ry="3.5"
+                    fill="#000"
+                    opacity=".35"
                   />
-                  <path
-                    d="M57 28l10 10L33 72c-4 4-10 4-14 0s-4-10 0-14z"
-                    fill="url(#crBat)"
-                    stroke="#1a2e00"
-                    stroke-width="2.4"
-                  />
-                  <path
-                    d="M40 45l11 11M29 56l11 11"
-                    stroke="#1a2e00"
-                    stroke-width="2"
-                    opacity="0.6"
-                  />
+                  <g transform="rotate(38 40 46)">
+                    <rect
+                      x="36.5"
+                      y="6"
+                      width="7"
+                      height="28"
+                      rx="3"
+                      fill="#2a1a10"
+                    />
+                    <path
+                      d="M37 12h6M37 17h6M37 22h6M37 27h6"
+                      stroke="#b6ff3b"
+                      stroke-width="1.3"
+                      opacity=".8"
+                    />
+                    <path
+                      d="M33 34h14l4 8v40c0 3-2 5-5 5H34c-3 0-5-2-5-5V42z"
+                      fill="url(#cb1)"
+                      stroke="#6b4420"
+                      stroke-width="1.4"
+                    />
+                    <path
+                      d="M40 40v44"
+                      stroke="#8a5a28"
+                      stroke-width="1.4"
+                      opacity=".7"
+                    />
+                    <path
+                      d="M33 80h14"
+                      stroke="#8a5a28"
+                      stroke-width="1"
+                      opacity=".6"
+                    />
+                  </g>
                   <circle
-                    cx="73"
-                    cy="62"
-                    r="10"
-                    fill="#ff3d6e"
-                    stroke="#ffe6ed"
-                    stroke-width="2"
+                    cx="70"
+                    cy="68"
+                    r="13"
+                    fill="url(#cb2)"
+                    stroke="#3a0408"
+                    stroke-width="1.2"
                   />
                   <path
-                    d="M67 56c5 5 8 8 12 12"
+                    d="M60 60C68 66 68 72 62 78"
                     fill="none"
-                    stroke="#ffd4df"
-                    stroke-width="2"
+                    stroke="#fff3e6"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M63 59.5l3 1.6M65.5 63l3.2 1.2M66.5 67l3.4.4M65.5 71l3.3-.8M63 75l3-1.8"
+                    stroke="#fff3e6"
+                    stroke-width="1.3"
                     stroke-linecap="round"
+                  />
+                  <ellipse
+                    cx="65"
+                    cy="62"
+                    rx="4"
+                    ry="2.2"
+                    fill="#fff"
+                    opacity=".4"
+                    transform="rotate(-35 65 62)"
                   />
                 </svg>
               </div>
@@ -343,41 +468,52 @@
               <div class="sport-badge" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
                   <defs>
-                    <linearGradient
-                      id="ygAura"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stop-color="#e4d6ff" />
-                      <stop offset="55%" stop-color="#a77bff" />
-                      <stop offset="100%" stop-color="#4c20ba" />
+                    <radialGradient id="yg1" cx="50%" cy="45%" r="55%">
+                      <stop
+                        offset="0"
+                        stop-color="#a77bff"
+                        stop-opacity=".55"
+                      />
+                      <stop offset="1" stop-color="#a77bff" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="yg2" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#efe6ff" />
+                      <stop offset="1" stop-color="#a77bff" />
                     </linearGradient>
                   </defs>
+                  <circle cx="48" cy="46" r="38" fill="url(#yg1)" />
                   <circle
                     cx="48"
-                    cy="48"
-                    r="30"
+                    cy="46"
+                    r="31"
                     fill="none"
                     stroke="#ffc928"
-                    stroke-width="2"
-                    stroke-dasharray="5 5"
-                    opacity="0.7"
+                    stroke-width="1.2"
+                    stroke-dasharray="2 4"
+                    opacity=".8"
                   />
-                  <circle cx="48" cy="25" r="7.5" fill="#ffc928" />
-                  <path
-                    d="M48 35c-9 0-15 6-18 15l10 5 8-6 8 6 10-5c-3-9-9-15-18-15Z"
-                    fill="url(#ygAura)"
-                    stroke="#f3ecff"
-                    stroke-width="1.6"
-                  />
-                  <path
-                    d="M24 64c6-5 15-7 24-7s18 2 24 7"
+                  <g fill="url(#yg2)">
+                    <circle cx="48" cy="24" r="8" />
+                    <path d="M35 58C34 44 39 35 48 35s14 9 13 23z" />
+                    <path d="M18 72C26 63 70 63 78 72 70 79 26 79 18 72z" />
+                  </g>
+                  <g
                     fill="none"
-                    stroke="#e4d6ff"
-                    stroke-width="3"
+                    stroke="url(#yg2)"
+                    stroke-width="5.5"
                     stroke-linecap="round"
+                  >
+                    <path d="M38 42C28 50 24 58 24 66" />
+                    <path d="M58 42C68 50 72 58 72 66" />
+                  </g>
+                  <circle cx="24" cy="67" r="3.2" fill="#efe6ff" />
+                  <circle cx="72" cy="67" r="3.2" fill="#efe6ff" />
+                  <path
+                    d="M30 83h36"
+                    stroke="#a77bff"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    opacity=".6"
                   />
                 </svg>
               </div>
@@ -411,47 +547,90 @@
               <div class="sport-badge" aria-hidden="true">
                 <svg viewBox="0 0 96 96">
                   <defs>
-                    <linearGradient
-                      id="bmFrame"
-                      x1="0%"
-                      y1="0%"
-                      x2="100%"
-                      y2="100%"
-                    >
-                      <stop offset="0%" stop-color="#c4f8ff" />
-                      <stop offset="55%" stop-color="#29e0ff" />
-                      <stop offset="100%" stop-color="#00769e" />
+                    <linearGradient id="bm1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#c4f8ff" />
+                      <stop offset=".5" stop-color="#29e0ff" />
+                      <stop offset="1" stop-color="#0a7ea6" />
                     </linearGradient>
+                    <clipPath id="bmc">
+                      <ellipse cx="48" cy="29" rx="15" ry="21" />
+                    </clipPath>
                   </defs>
-                  <path
-                    d="M20 76l26-26"
-                    stroke="#ffc928"
-                    stroke-width="5.5"
-                    stroke-linecap="round"
-                  />
-                  <ellipse
-                    cx="56"
-                    cy="40"
-                    rx="15"
-                    ry="20"
-                    transform="rotate(-45 56 40)"
-                    fill="rgba(41,224,255,0.18)"
-                    stroke="url(#bmFrame)"
-                    stroke-width="3.4"
-                  />
-                  <path
-                    d="M47 31l18 18M50 49l18-18M45 40h22"
-                    stroke="#c4f8ff"
-                    stroke-width="1.5"
-                    opacity="0.75"
-                  />
-                  <circle cx="74" cy="21" r="5.5" fill="#ffffff" />
-                  <path
-                    d="M70 25l-9 13M78 25l-5 15"
-                    stroke="#29e0ff"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                  />
+                  <g transform="rotate(40 48 48)">
+                    <g
+                      clip-path="url(#bmc)"
+                      stroke="#d6faff"
+                      stroke-width=".8"
+                      opacity=".8"
+                    >
+                      <path
+                        d="M36 8v42M42 8v42M48 8v42M54 8v42M60 8v42M30 16h36M30 23h36M30 30h36M30 37h36M30 44h36"
+                      />
+                    </g>
+                    <ellipse
+                      cx="48"
+                      cy="29"
+                      rx="15"
+                      ry="21"
+                      fill="none"
+                      stroke="url(#bm1)"
+                      stroke-width="3.6"
+                    />
+                    <path
+                      d="M40 48l8 8 8-8"
+                      fill="none"
+                      stroke="url(#bm1)"
+                      stroke-width="2.6"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M48 55v18" stroke="#29e0ff" stroke-width="3" />
+                    <rect
+                      x="45.2"
+                      y="72"
+                      width="5.6"
+                      height="17"
+                      rx="2.5"
+                      fill="#1a1040"
+                      stroke="#ffc928"
+                      stroke-width="1"
+                    />
+                    <path
+                      d="M45.5 76l5 2M45.5 80l5 2M45.5 84l5 2"
+                      stroke="#ffc928"
+                      stroke-width="1"
+                    />
+                  </g>
+                  <g transform="translate(76 76) rotate(-45)">
+                    <path
+                      d="M-4-4L-11-26M4-4L11-26M0-4V-27"
+                      stroke="#fff"
+                      stroke-width="1.2"
+                    />
+                    <path
+                      d="M-4-4L-11-26Q0-31 11-26L4-4Z"
+                      fill="#fff"
+                      opacity=".92"
+                    />
+                    <path
+                      d="M-7-15h14M-9-21h18"
+                      stroke="#29e0ff"
+                      stroke-width="1"
+                      opacity=".7"
+                    />
+                    <path
+                      d="M-11-26Q0-31 11-26"
+                      fill="none"
+                      stroke="#ffc928"
+                      stroke-width="2"
+                    />
+                    <circle
+                      r="5.2"
+                      cy="0"
+                      fill="#e9b872"
+                      stroke="#7a4a1c"
+                      stroke-width="1"
+                    />
+                  </g>
                 </svg>
               </div>
               <h3>BADMINTON</h3>
@@ -478,7 +657,19 @@
       </section>
 
       <!-- Past Pentacle Full-Screen Auto-Moving Carousel -->
-      <section class="section" id="gallery">
+      <div class="zig" aria-hidden="true"></div>
+      <section class="section" id="gallery" data-word="MOMENTS">
+        <div class="deco" aria-hidden="true">
+          <svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#splat" /></svg
+          ><svg class="d"><use href="#splat" /></svg>
+        </div>
+        <div class="peek l" aria-hidden="true">
+          <span class="bubble">Say cheese!</span
+          ><img src="assets/images/mascot.png" alt="" loading="lazy" />
+        </div>
+
         <div class="head">
           <h2>PENTACLE AT A GLANCE</h2>
           <p>Moments from earlier editions. Tap any photo to enlarge it.</p>
@@ -574,14 +765,49 @@
       </section>
 
       <!-- Sports Panel with Stadium Lighting, Gold Role Banners & Side Vertical Tags -->
-      <section class="section arena-bg" id="panel">
+      <div class="zig" aria-hidden="true"></div>
+      <section class="section arena-bg" id="panel" data-word="SQUAD">
+        <div class="deco" aria-hidden="true">
+          <svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#splat" /></svg
+          ><svg class="d"><use href="#splat" /></svg>
+        </div>
+        <div class="pan-fx" aria-hidden="true">
+          <img
+            class="sil s1"
+            src="assets/images/silhouettes/sil-1.png"
+            alt=""
+            onerror="this.remove()"
+          /><img
+            class="sil s2"
+            src="assets/images/silhouettes/sil-2.png"
+            alt=""
+            onerror="this.remove()"
+          /><img
+            class="sil s3"
+            src="assets/images/silhouettes/sil-3.png"
+            alt=""
+            onerror="this.remove()"
+          /><img
+            class="sil s4"
+            src="assets/images/silhouettes/sil-4.png"
+            alt=""
+            onerror="this.remove()"
+          />
+        </div>
+        <div class="peek r" aria-hidden="true">
+          <span class="bubble">Meet the squad!</span
+          ><img src="assets/images/mascot.png" alt="" loading="lazy" />
+        </div>
+
         <div class="head">
           <h2>SPORTS PANEL</h2>
           <p>The people behind the games.</p>
         </div>
 
-        <!-- Tier 1: Faculty Director -->
-        <div class="people">
+        <!-- Leaders: Director + Sports Secretary -->
+        <div class="people lead l1">
           <figure class="panel-card">
             <figcaption class="card-name">
               DR. ANJUSHREE AUJUSTINE MA'AM
@@ -609,7 +835,7 @@
         <div class="tier-line" aria-hidden="true"></div>
 
         <!-- Tier 2: Sports Secretary -->
-        <div class="people">
+        <div class="people lead l2">
           <figure class="panel-card">
             <figcaption class="card-name">ANANYA NAMDE</figcaption>
             <div class="card-stage">
@@ -629,7 +855,11 @@
 
         <div class="tier-line" aria-hidden="true"></div>
 
-        <!-- Tier 3: Assistant Sports Secretaries -->
+        <div class="ribbon-title">
+          <span>Assistant Sports Secretaries</span>
+        </div>
+
+        <!-- Assistant Sports Secretaries -->
         <div class="people four">
           <figure class="panel-card">
             <figcaption class="card-name">SIDDHI BALAPURE</figcaption>
@@ -704,33 +934,45 @@
       </section>
 
       <!-- Website Team (Circular Glow Portraits) -->
-      <section class="section arena-bg" id="web">
+      <div class="zig" aria-hidden="true"></div>
+      <section class="section arena-bg" id="web" data-word="CODE">
+        <div class="deco" aria-hidden="true">
+          <svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#bolt" /></svg
+          ><svg class="d"><use href="#splat" /></svg
+          ><svg class="d"><use href="#splat" /></svg>
+        </div>
+        <div class="peek l" aria-hidden="true">
+          <span class="bubble">Made with love!</span
+          ><img src="assets/images/mascot.png" alt="" loading="lazy" />
+        </div>
+
         <div class="head">
           <h2>WEBSITE TEAM</h2>
           <p>Designed and developed by</p>
         </div>
 
         <div class="web-team">
-          <figure class="web-person">
-            <div class="circle-photo">
+          <figure class="web-person dev">
+            <span class="chip" aria-hidden="true">&lt;/&gt;</span>
+            <div class="dev-photo">
               <img
                 src="assets/images/team/vaishnavi.jpeg"
                 alt="Vaishnavi Ahire"
               />
             </div>
             <figcaption>
-              <b>Vaishnavi Ahire</b>
-              <span>Technical Secretary</span>
+              <b>Vaishnavi Ahire</b><span>Technical Secretary</span>
             </figcaption>
           </figure>
-
-          <figure class="web-person">
-            <div class="circle-photo">
+          <div class="amp" aria-hidden="true">&amp;</div>
+          <figure class="web-person dev">
+            <span class="chip" aria-hidden="true">&lt;/&gt;</span>
+            <div class="dev-photo">
               <img src="assets/images/team/anagha.jpeg" alt="Anagha Nikam" />
             </div>
             <figcaption>
-              <b>Anagha Nikam</b>
-              <span>Cultural Secretary</span>
+              <b>Anagha Nikam</b><span>Cultural Secretary</span>
             </figcaption>
           </figure>
         </div>
@@ -738,7 +980,15 @@
     </main>
 
     <!-- Footer -->
+    <div class="zig gold" aria-hidden="true"></div>
     <footer>
+      <img
+        class="foot-mascot"
+        src="assets/images/mascot.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
       <div class="footer-accent" aria-hidden="true"></div>
       <div class="foot">
         <div class="foot-id">
@@ -779,6 +1029,6 @@
       <img alt="" />
     </dialog>
     <div class="toast" id="toast" role="status"></div>
-    <script src="js/main.js?v=2027"></script>
+    <script src="js/main.js?v=2028"></script>
   </body>
 </html>
