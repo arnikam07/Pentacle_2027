@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pentacle 2027 | Refuse to Lose</title>
+    <meta
+      name="description"
+      content="Intra-College Pentacle 2027, 16 and 17 January."
+    />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css?v=final" />
+  </head>
+  <body>
+    <div class="intro" id="intro">
+      <video id="introVideo" muted playsinline preload="auto"></video>
+      <div class="intro-btns">
+        <button id="soundBtn" type="button">Sound on</button>
+        <button id="skipBtn" type="button">Skip</button>
+      </div>
+    </div>
+    <div class="progress" id="progress"></div>
+
+    <div class="college-bar">
+      <img src="assets/images/logos/mksss.png" alt="MKSSS logo" />
+      <p>
+        <small>MKSSS's</small>Cummins College of Engineering for Women, Pune
+      </p>
+      <img src="assets/images/logos/cummins.png" alt="Cummins College logo" />
+    </div>
+
+    <header class="nav">
+      <a class="brand" href="#home"
+        ><img src="assets/images/logos/pentacle.png" alt="" />PENTACLE</a
+      >
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        &#9776;
+      </button>
+      <nav id="menu">
+        <a href="#sports">Sports</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#panel">Sports Panel</a>
+        <a href="#web">Web Team</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="emblem" id="emblem">
+          <svg class="ring-text" viewBox="0 0 400 400" aria-hidden="true">
+            <path
+              id="circle"
+              d="M200 200m-176 0a176 176 0 11352 0a176 176 0 11-352 0"
+            />
+            <text>
+              <textPath href="#circle" textLength="1096">
+                SHEKRU ◆ REFUSE TO LOSE ◆ PENTACLE 2027 ◆ 16 – 17 JANUARY ◆
+              </textPath>
+            </text>
+          </svg>
+          <div class="disc">
+            <img src="assets/images/mascot.svg" alt="Shekru, the mascot" />
+          </div>
+        </div>
+        <p class="kicker">Intra-College Sports Festival</p>
+        <h1>PENTACLE <span>2027</span></h1>
+        <p class="slogan">Refuse to Lose</p>
+        <p class="date">16 &amp; 17 January 2027</p>
+        <div class="countdown">
+          <div><b data-unit="days">00</b><small>Days</small></div>
+          <div><b data-unit="hours">00</b><small>Hours</small></div>
+          <div><b data-unit="mins">00</b><small>Minutes</small></div>
+          <div><b data-unit="secs">00</b><small>Seconds</small></div>
+        </div>
+        <a class="btn btn-solid" href="#sports">Explore sports</a>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div>
+          <span
+            >THROWBALL ◆ DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆ THROWBALL ◆
+            DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆&nbsp;</span
+          >
+          <span
+            >THROWBALL ◆ DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆ THROWBALL ◆
+            DODGEBALL ◆ CRICKET ◆ YOGA ◆ BADMINTON ◆&nbsp;</span
+          >
+        </div>
+      </div>
+
+      <section class="section" id="sports">
+        <div class="head">
+          <span>Five games, two days</span>
+          <h2>Sports Catalogue</h2>
+        </div>
+        <div class="cards">
+          <article class="card" style="--c: #ff7a1a; --anim: spin">
+            <div class="card-inner">
+              <span class="num">01</span>
+              <div class="icon" aria-hidden="true">🏐</div>
+              <h3>Throwball</h3>
+              <p>
+                Quick hands, sharp throws and a team that never lets the ball
+                touch the floor.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-line"
+                  href="assets/rulebooks/rulebook.pdf"
+                  download
+                  >Rulebook ↓</a
+                >
+                <!-- REGISTER LINK: replace #sports with your Throwball form link -->
+                <a
+                  class="btn btn-solid register"
+                  data-sport="Throwball"
+                  href="https://forms.gle/jNik9fhopsQXgqkbA"
+                  >Register →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="--c: #ff3d6e; --anim: dodge">
+            <div class="card-inner">
+              <span class="num">02</span>
+              <div class="icon" aria-hidden="true">🔴</div>
+              <h3>Dodgeball</h3>
+              <p>
+                Duck, dive, strike back. The last player standing takes the
+                glory.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-line"
+                  href="assets/rulebooks/rulebook.pdf"
+                  download
+                  >Rulebook ↓</a
+                >
+                <!-- REGISTER LINK: replace #sports with your Dodgeball form link -->
+                <a
+                  class="btn btn-solid register"
+                  data-sport="Dodgeball"
+                  href="https://forms.gle/HQegB7yvYTobYJCTA"
+                  >Register →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="--c: #b6ff3b; --anim: swing">
+            <div class="card-inner">
+              <span class="num">03</span>
+              <div class="icon" aria-hidden="true">🏏</div>
+              <h3>Cricket</h3>
+              <p>
+                Big hits, tight overs and last-ball drama. Bring your squad and
+                your nerve.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-line"
+                  href="assets/rulebooks/rulebook.pdf"
+                  download
+                  >Rulebook ↓</a
+                >
+                <!-- REGISTER LINK: replace #sports with your Cricket form link -->
+                <a
+                  class="btn btn-solid register"
+                  data-sport="Cricket"
+                  href="https://forms.gle/AEy2XJaAvHpwiou56"
+                  >Register →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="--c: #a77bff; --anim: breathe-i">
+            <div class="card-inner">
+              <span class="num">04</span>
+              <div class="icon" aria-hidden="true">🧘</div>
+              <h3>Yoga</h3>
+              <p>
+                Balance, breath and control. Show how strong stillness can be.
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn-line"
+                  href="assets/rulebooks/rulebook.pdf"
+                  download
+                  >Rulebook ↓</a
+                >
+                <!-- REGISTER LINK: replace #sports with your Yoga form link -->
+                <a
+                  class="btn btn-solid register"
+                  data-sport="Yoga"
+                  href="https://forms.gle/aG6o61b8Eki8CvD29"
+                  >Register →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article class="card" style="--c: #29e0ff; --anim: smash">
+            <div class="card-inner">
+              <span class="num">05</span>
+              <div class="icon" aria-hidden="true">🏸</div>
+              <h3>Badminton</h3>
+              <p>Smashes, drops and rallies that leave everyone breathless.</p>
+              <div class="actions">
+                <a
+                  class="btn btn-line"
+                  href="assets/rulebooks/rulebook.pdf"
+                  download
+                  >Rulebook ↓</a
+                >
+                <!-- REGISTER LINK: replace #sports with your Badminton form link -->
+                <a
+                  class="btn btn-solid register"
+                  data-sport="Badminton"
+                  href="https://forms.gle/4Mx8nVfR6GerCUSR8"
+                  >Register →</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="head">
+          <span>Moments we remember</span>
+          <h2>Past Pentacle</h2>
+        </div>
+        <div class="gallery">
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-1.svg"
+              alt="Past Pentacle photo 1"
+            />
+          </button>
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-2.svg"
+              alt="Past Pentacle photo 2"
+            />
+          </button>
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-3.svg"
+              alt="Past Pentacle photo 3"
+            />
+          </button>
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-4.svg"
+              alt="Past Pentacle photo 4"
+            />
+          </button>
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-5.svg"
+              alt="Past Pentacle photo 5"
+            />
+          </button>
+          <button class="shot" type="button">
+            <img
+              src="assets/images/gallery/photo-6.svg"
+              alt="Past Pentacle photo 6"
+            />
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="panel">
+        <div class="head">
+          <span>The people behind the games</span>
+          <h2>Sports Panel</h2>
+        </div>
+        <div class="people">
+          <figure class="person">
+            <div class="photo">
+              <img
+                src="assets/images/team/anjushreemaam.jpeg"
+                alt="Faculty Name"
+              />
+            </div>
+            <figcaption>
+              <b>Dr. Anjushree Aujustine Ma'am</b
+              ><span>Director of Physical Education and Sports</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="line"></div>
+        <div class="people">
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/ananya.jpeg" alt="Secretary Name" />
+            </div>
+            <figcaption>
+              <b>Ananya Namde</b><span>Sports Secretary</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="line"></div>
+        <div class="people four">
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/siddhi.jpeg" alt="Member One" />
+            </div>
+            <figcaption>
+              <b>Siddhi Balapure</b><span>Assistant Sports Secretary</span>
+            </figcaption>
+          </figure>
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/dummy.svg" alt="Member Two" />
+            </div>
+            <figcaption>
+              <b>Geetanjali Nawale</b><span>Assistant Sports Secretary</span>
+            </figcaption>
+          </figure>
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/dummy.svg" alt="Member Three" />
+            </div>
+            <figcaption>
+              <b>Srushti Jadhav</b><span>Assistant Sports Secretary</span>
+            </figcaption>
+          </figure>
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/dummy.svg" alt="Member Four" />
+            </div>
+            <figcaption>
+              <b>Alfiya Sayyed</b><span>Assistant Sports Secretary</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="web">
+        <div class="head">
+          <span>Designed and developed by</span>
+          <h2>Website Team</h2>
+        </div>
+        <div class="people">
+          <figure class="person">
+            <div class="photo">
+              <img
+                src="assets/images/team/vaishnavi.jpeg"
+                alt="Vaishnavi Ahire"
+              />
+            </div>
+            <figcaption>
+              <b>Vaishnavi Ahire</b><span>Technical Secretary</span>
+            </figcaption>
+          </figure>
+          <figure class="person">
+            <div class="photo">
+              <img src="assets/images/team/anagha.jpeg" alt="Anagha Nikam" />
+            </div>
+            <figcaption>
+              <b>Anagha Nikam</b><span>Cultural Secretary</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <div class="foot-id">
+          <img src="assets/images/logos/pentacle.png" alt="Pentacle logo" />
+          <p>
+            <b>PENTACLE 2027</b>MKSSS's Cummins College of Engineering for
+            Women<br />Karve Nagar, Pune
+          </p>
+        </div>
+        <div class="socials">
+          <a
+            href="https://cumminscollege.org"
+            target="_blank"
+            rel="noopener"
+            aria-label="College website"
+            ><img src="assets/images/icons/website.png" alt=""
+          /></a>
+          <a
+            href="https://www.instagram.com/pentacle_cummins/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            ><img src="assets/images/icons/instagram.png" alt=""
+          /></a>
+          <a href="mailto:pentacle@cumminscollege.in" aria-label="Email"
+            ><img src="assets/images/icons/gmail.png" alt=""
+          /></a>
+        </div>
+      </div>
+      <p class="copy">© 2027 Pentacle | All Rights Reserved</p>
+    </footer>
+
+    <dialog id="lightbox">
+      <button type="button" aria-label="Close">&times;</button><img alt="" />
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="js/main.js?v=final"></script>
+  </body>
+</html>
