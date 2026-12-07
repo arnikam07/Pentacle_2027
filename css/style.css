@@ -1584,8 +1584,8 @@ body::after {
   border-bottom: 0;
 }
 .hero-bubble {
-  top: 4%;
-  right: -2%;
+  top: 5%;
+  right: 3%;
   rotate: 6deg;
   font-size: 1rem;
   background: var(--gold);
@@ -3127,7 +3127,7 @@ footer {
   }
 }
 
-/* ===== v2042: wider hero gap, bigger navbar, continuous tickers, larger landing fonts & zig-zag shots ===== */
+/* ===== v2043: wider hero gap, bigger navbar, unclipped bubble, continuous tickers & zig-zag shots ===== */
 .ticker-track {
   display: flex;
   width: max-content;
