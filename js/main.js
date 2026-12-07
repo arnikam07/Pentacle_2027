@@ -51,19 +51,31 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
 })();
 
-// Keep gallery zig-zag (up/down) alternating across any number of added photos & sync loop group
+// Keep gallery zig-zag (up/down) alternating, resolve case/extension mismatches & sync loop group
 (function () {
   const groups = $$("#galleryTrack .carousel-group");
-  groups.forEach((group) => {
-    const shots = [...group.querySelectorAll(".shot")];
-    shots.forEach((shot, idx) => {
-      const dir = idx % 2 === 0 ? "up" : "down";
-      shot.classList.remove("up", "down");
-      shot.classList.add(dir);
-    });
-  });
+  if (!groups.length) return;
 
-  if (groups.length >= 2) {
+  const altExts = [".JPG", ".jpeg", ".JPEG", ".png", ".PNG", ".webp", ".WEBP"];
+
+  function attachFallback(img) {
+    if (!img) return;
+    const rawSrc = img.getAttribute("src") || "";
+    const dotIdx = rawSrc.lastIndexOf(".");
+    if (dotIdx === -1) return;
+    const stem = rawSrc.slice(0, dotIdx);
+    let step = 0;
+
+    img.addEventListener("error", () => {
+      if (step < altExts.length) {
+        const nextExt = altExts[step++];
+        img.src = stem + nextExt;
+      }
+    });
+  }
+
+  function syncLoopGroup() {
+    if (groups.length < 2) return;
     const firstShots = [...groups[0].querySelectorAll(".shot")];
     groups[1].innerHTML = firstShots
       .map((shot, idx) => {
@@ -74,6 +86,22 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       })
       .join("");
   }
+
+  groups.forEach((group, gIdx) => {
+    const shots = [...group.querySelectorAll(".shot")];
+    shots.forEach((shot, idx) => {
+      const dir = idx % 2 === 0 ? "up" : "down";
+      shot.classList.remove("up", "down");
+      shot.classList.add(dir);
+      const img = shot.querySelector("img");
+      attachFallback(img);
+      if (gIdx === 0 && img) {
+        img.addEventListener("load", syncLoopGroup, { once: true });
+      }
+    });
+  });
+
+  syncLoopGroup();
 })();
 
 // Countdown to 16 January 2027, 9:00 AM IST
