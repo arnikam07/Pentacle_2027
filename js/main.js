@@ -51,28 +51,42 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
 })();
 
+// Resolve image extension/case mismatches on team & gallery photos
+const ALT_IMAGE_EXTS = [
+  ".jpeg",
+  ".jpg",
+  ".JPG",
+  ".JPEG",
+  ".png",
+  ".PNG",
+  ".webp",
+  ".WEBP",
+];
+
+function attachImageFallback(img) {
+  if (!img || img.dataset.fbBound) return;
+  img.dataset.fbBound = "1";
+  const rawSrc = img.getAttribute("src") || "";
+  const dotIdx = rawSrc.lastIndexOf(".");
+  if (dotIdx === -1) return;
+  const stem = rawSrc.slice(0, dotIdx);
+  const currentExt = rawSrc.slice(dotIdx);
+  const candidates = ALT_IMAGE_EXTS.filter((ext) => ext !== currentExt);
+  let step = 0;
+
+  img.addEventListener("error", () => {
+    if (step < candidates.length) {
+      img.src = stem + candidates[step++];
+    }
+  });
+}
+
+$$(".photo img, .dev-photo img").forEach(attachImageFallback);
+
 // Keep gallery zig-zag (up/down) alternating, resolve case/extension mismatches & sync loop group
 (function () {
   const groups = $$("#galleryTrack .carousel-group");
   if (!groups.length) return;
-
-  const altExts = [".JPG", ".jpeg", ".JPEG", ".png", ".PNG", ".webp", ".WEBP"];
-
-  function attachFallback(img) {
-    if (!img) return;
-    const rawSrc = img.getAttribute("src") || "";
-    const dotIdx = rawSrc.lastIndexOf(".");
-    if (dotIdx === -1) return;
-    const stem = rawSrc.slice(0, dotIdx);
-    let step = 0;
-
-    img.addEventListener("error", () => {
-      if (step < altExts.length) {
-        const nextExt = altExts[step++];
-        img.src = stem + nextExt;
-      }
-    });
-  }
 
   function syncLoopGroup() {
     if (groups.length < 2) return;
@@ -94,7 +108,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       shot.classList.remove("up", "down");
       shot.classList.add(dir);
       const img = shot.querySelector("img");
-      attachFallback(img);
+      attachImageFallback(img);
       if (gIdx === 0 && img) {
         img.addEventListener("load", syncLoopGroup, { once: true });
       }
