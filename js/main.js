@@ -33,6 +33,31 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, 8000);
 })();
 
+// Keep gallery zig-zag (up/down) alternating across any number of added photos & sync loop group
+(function () {
+  const groups = $$("#galleryTrack .carousel-group");
+  groups.forEach((group) => {
+    const shots = [...group.querySelectorAll(".shot")];
+    shots.forEach((shot, idx) => {
+      const dir = idx % 2 === 0 ? "up" : "down";
+      shot.classList.remove("up", "down");
+      shot.classList.add(dir);
+    });
+  });
+
+  if (groups.length >= 2) {
+    const firstShots = [...groups[0].querySelectorAll(".shot")];
+    groups[1].innerHTML = firstShots
+      .map((shot, idx) => {
+        const img = shot.querySelector("img");
+        const src = img ? img.getAttribute("src") : "";
+        const dir = idx % 2 === 0 ? "up" : "down";
+        return `<button class="shot ${dir}" type="button" tabindex="-1"><span class="shot-frame"><img src="${src}" alt="" loading="lazy" /></span></button>`;
+      })
+      .join("");
+  }
+})();
+
 // Countdown to 16 January 2027, 9:00 AM IST
 const START = new Date("2027-01-16T09:00:00+05:30");
 function tick() {
@@ -67,14 +92,14 @@ $$(".register").forEach((btn) =>
 
 // Gallery Lightbox
 const box = $("#lightbox");
-$$(".shot").forEach((shot) =>
-  shot.addEventListener("click", () => {
-    const src = shot.querySelector("img")?.getAttribute("src");
-    if (!src || !box) return;
-    box.querySelector("img").src = src;
-    box.showModal();
-  }),
-);
+document.addEventListener("click", (e) => {
+  const shot = e.target.closest(".shot");
+  if (!shot || !box) return;
+  const src = shot.querySelector("img")?.getAttribute("src");
+  if (!src) return;
+  box.querySelector("img").src = src;
+  box.showModal();
+});
 if (box) {
   box.addEventListener("click", (e) => {
     if (e.target.tagName !== "IMG") box.close();

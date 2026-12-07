@@ -430,6 +430,7 @@ h1 {
 
 .ticker-track {
   display: inline-flex;
+  width: max-content;
   animation: slide 38s linear infinite;
 }
 
@@ -2641,4 +2642,541 @@ footer {
 }
 .web-person.dev figcaption {
   margin-top: 40px;
+}
+
+/* Dev team: smaller, supporting role */
+.web-team {
+  gap: 40px;
+}
+.web-person.dev {
+  width: 176px;
+}
+.web-person.dev::before {
+  left: 12px;
+  top: 12px;
+  right: -12px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% 100%,
+    26px 100%,
+    0 calc(100% - 26px)
+  );
+}
+.dev-photo {
+  padding: 4px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 26px) 0,
+    100% 26px,
+    100% 100%,
+    26px 100%,
+    0 calc(100% - 26px)
+  );
+}
+.dev-photo img {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 23px) 0,
+    100% 23px,
+    100% 100%,
+    23px 100%,
+    0 calc(100% - 23px)
+  );
+}
+.chip {
+  top: -12px;
+  left: -12px;
+  padding: 4px 9px;
+  font-size: 0.7rem;
+}
+.web-person.dev figcaption {
+  margin-top: 30px;
+}
+.web-person.dev figcaption b {
+  font-size: 1.2rem;
+}
+.web-person.dev figcaption > span {
+  font-size: 0.78rem;
+}
+.amp {
+  font-size: 2.4rem;
+}
+
+/* ===== v2036: no stars, compact assistants grid, smaller dev team ===== */
+.lead .card-name::after,
+.lead.l2 .card-name::after {
+  content: none !important;
+}
+.lead .card-name {
+  justify-content: center;
+}
+
+/* Assistants: 2x2 compact poster cards, same visual language as the leaders */
+.four {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 350px));
+  gap: 22px;
+  justify-content: center;
+  align-items: stretch;
+  padding-top: 34px;
+  counter-reset: none;
+}
+.four::before {
+  display: block;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 3px;
+  height: 34px;
+  background: linear-gradient(var(--gold), var(--pink));
+}
+.four .panel-card,
+.four .panel-card:nth-child(even) {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  grid-template-areas: "stage name" "stage role";
+  grid-template-rows: 1fr auto;
+  width: 100%;
+  margin-top: 0;
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 56%,
+      rgba(255, 201, 40, 0.12) 56% 64%,
+      transparent 64%
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(234, 38, 116, 0.3),
+      transparent 60%
+    ),
+    linear-gradient(160deg, #341a82, #150838);
+}
+.four .card-stage {
+  grid-area: stage;
+  display: flex;
+  align-items: stretch;
+  padding: 12px 0 12px 12px;
+}
+.four .side-tag {
+  display: none;
+}
+.four .photo {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 150px;
+  border-radius: 12px;
+}
+.four .card-name {
+  grid-area: name;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 0;
+  padding: 16px 18px 6px;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+.four .role-banner {
+  grid-area: role;
+  align-self: start;
+  justify-self: start;
+  margin: 4px 18px 18px;
+  padding: 6px 18px 6px 12px;
+  text-align: left;
+  font-size: 0.7rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+}
+.four .card-stage,
+.four .card-name,
+.four .role-banner {
+  position: relative;
+  z-index: 1;
+}
+.four .panel-card:hover {
+  translate: 0 -4px;
+}
+@media (max-width: 1180px) {
+  .four::before {
+    display: block;
+  }
+  .four {
+    padding-top: 34px;
+  }
+}
+@media (max-width: 780px) {
+  .four {
+    grid-template-columns: minmax(0, 420px);
+  }
+}
+
+/* Dev team: larger portrait frames */
+.web-team {
+  gap: 48px;
+}
+.web-person.dev {
+  width: 245px;
+}
+.web-person.dev::before {
+  left: 16px;
+  top: 16px;
+  right: -16px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 34px) 0,
+    100% 34px,
+    100% 100%,
+    34px 100%,
+    0 calc(100% - 34px)
+  );
+}
+.dev-photo {
+  padding: 5px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 34px) 0,
+    100% 34px,
+    100% 100%,
+    34px 100%,
+    0 calc(100% - 34px)
+  );
+}
+.dev-photo img {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 30px) 0,
+    100% 30px,
+    100% 100%,
+    30px 100%,
+    0 calc(100% - 30px)
+  );
+}
+.chip {
+  top: -12px;
+  left: -12px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+}
+.web-person.dev figcaption {
+  margin-top: 34px;
+}
+.web-person.dev figcaption b {
+  font-size: 1.45rem;
+}
+.web-person.dev figcaption > span {
+  font-size: 0.88rem;
+}
+.amp {
+  font-size: 2.9rem;
+}
+#web {
+  padding-top: 84px;
+  padding-bottom: 70px;
+}
+@media (max-width: 720px) {
+  .web-person.dev {
+    width: 195px;
+  }
+  .web-team {
+    gap: 32px;
+  }
+  .web-person.dev figcaption b {
+    font-size: 1.28rem;
+  }
+}
+.four .role-banner {
+  white-space: nowrap;
+  font-size: 0.66rem;
+}
+/* ===== v2037: bigger centered names/roles, bigger assistants in one row, better mobile ===== */
+
+/* Leaders (Director + Secretary): bigger, centered name and position */
+.lead .card-name {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 22px 28px 8px;
+}
+.lead.l1 .card-name {
+  font-size: clamp(2.2rem, 4.2vw, 3.3rem);
+}
+.lead.l2 .card-name {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+}
+.lead .role-banner {
+  justify-self: center;
+  text-align: center;
+  font-size: 1rem;
+  padding: 10px 30px;
+  margin: 6px 28px 28px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+}
+.lead.l2 .role-banner {
+  font-size: 0.95rem;
+}
+
+/* Assistants: 4 in a single row, vertical cards with bigger photos */
+.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1200px;
+  margin-inline: auto;
+  gap: 22px;
+}
+.four .panel-card,
+.four .panel-card:nth-child(even) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.four .card-stage {
+  order: 1;
+  display: block;
+  padding: 14px 14px 0;
+}
+.four .photo {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  min-height: 0;
+}
+.four .card-name {
+  order: 2;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px 8px;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.four .role-banner {
+  order: 3;
+  align-self: stretch;
+  margin: auto 0 0;
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  clip-path: none;
+}
+
+/* Tablet: 2 per row */
+@media (max-width: 900px) {
+  .four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+
+/* Phone: one big card per row so photos are clearly visible */
+@media (max-width: 560px) {
+  .four {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 340px;
+  }
+  .four .card-name {
+    font-size: 1.8rem;
+  }
+  .four .role-banner {
+    font-size: 0.85rem;
+  }
+  .lead.l1 .card-name,
+  .lead.l2 .card-name {
+    font-size: 1.9rem;
+  }
+  .lead .role-banner {
+    font-size: 0.9rem;
+    padding: 9px 22px;
+  }
+}
+/* ===== v2038: bigger, centered Sports Secretary (and Director) ===== */
+@media (min-width: 721px) {
+  .lead.l1 .panel-card {
+    width: min(780px, 100%);
+    grid-template-columns: 280px 1fr;
+  }
+  .lead.l2 .panel-card {
+    width: min(700px, 100%);
+    grid-template-columns: 250px 1fr;
+  }
+  .lead .photo {
+    min-height: 290px;
+  }
+}
+
+.lead .card-name {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 22px 24px 8px !important;
+}
+.lead.l1 .card-name {
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem) !important;
+}
+.lead.l2 .card-name {
+  font-size: clamp(2.3rem, 4.4vw, 4rem) !important;
+}
+
+.lead .role-banner {
+  justify-self: center !important;
+  align-self: start;
+  text-align: center;
+  font-size: 1.5rem !important;
+  padding: 10px 32px !important;
+  margin: 6px 24px 30px !important;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%);
+}
+
+@media (max-width: 720px) {
+  .lead.l1 .card-name,
+  .lead.l2 .card-name {
+    font-size: 2rem !important;
+  }
+  .lead .role-banner {
+    font-size: 0.9rem !important;
+    padding: 9px 22px !important;
+  }
+}
+
+/* ===== v2039: tighten Ananya -> Sports Secretary gap, assistant gaps & mobile spacing ===== */
+.lead.l2 .card-name {
+  justify-content: flex-end !important;
+  padding-bottom: 4px !important;
+}
+.lead.l2 .role-banner {
+  align-self: start !important;
+  margin-top: 2px !important;
+  margin-bottom: 22px !important;
+  font-size: 1.15rem !important;
+  padding: 8px 24px !important;
+}
+
+.four {
+  gap: 28px;
+}
+
+.lead.l2 + .tier-line {
+  height: 52px;
+}
+.ribbon-title {
+  margin-bottom: 18px;
+}
+.four {
+  padding-top: 44px;
+}
+.four::before {
+  height: 44px;
+}
+
+@media (max-width: 900px) {
+  .four {
+    gap: 26px;
+  }
+}
+
+@media (max-width: 720px) {
+  .lead.l2 + .tier-line {
+    height: 48px;
+  }
+  .ribbon-title {
+    margin-bottom: 20px;
+  }
+  .four {
+    padding-top: 42px;
+    gap: 24px;
+  }
+  .four::before {
+    height: 42px;
+  }
+  .lead.l2 .role-banner {
+    font-size: 0.9rem !important;
+    padding: 8px 20px !important;
+    margin-bottom: 18px !important;
+  }
+}
+
+/* ===== v2040: continuous tickers, larger landing fonts, centered Ananya block & zig-zag shots ===== */
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+.ticker-track span {
+  flex: none;
+}
+
+.title-sub {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+}
+.title-main {
+  font-size: clamp(5.2rem, 11.5vw, 9.6rem);
+}
+.title-year {
+  font-size: clamp(2.7rem, 5.6vw, 4.3rem);
+  padding: 6px 26px;
+}
+.slogan {
+  font-size: clamp(1.8rem, 3.5vw, 2.65rem);
+}
+.date-badge {
+  font-size: clamp(1.2rem, 2.1vw, 1.5rem);
+  padding: 8px 22px;
+}
+.countdown b {
+  font-size: clamp(1.9rem, 3.3vw, 2.55rem);
+}
+.countdown small {
+  font-size: 0.78rem;
+}
+.btn-hero {
+  font-size: 1.05rem;
+  padding: 14px 32px;
+}
+
+.lead.l2 .panel-card {
+  grid-template-rows: auto;
+  align-content: center;
+}
+.lead.l2 .card-name {
+  align-self: end !important;
+  justify-content: flex-end !important;
+  padding-top: 12px !important;
+  padding-bottom: 4px !important;
+}
+.lead.l2 .role-banner {
+  align-self: start !important;
+  justify-self: center !important;
+  margin-top: 2px !important;
+  margin-bottom: 12px !important;
+}
+
+.shot.up {
+  transform: translateY(-22px);
+}
+.shot.down {
+  transform: translateY(22px);
+}
+.shot.up:hover {
+  transform: translateY(-28px) scale(1.02);
+}
+.shot.down:hover {
+  transform: translateY(16px) scale(1.02);
+}
+@media (max-width: 720px) {
+  .shot.up {
+    transform: translateY(-10px);
+  }
+  .shot.down {
+    transform: translateY(10px);
+  }
+  .shot.up:hover {
+    transform: translateY(-14px) scale(1.02);
+  }
+  .shot.down:hover {
+    transform: translateY(6px) scale(1.02);
+  }
 }
