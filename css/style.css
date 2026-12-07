@@ -263,6 +263,7 @@ h3,
   align-items: flex-start;
   text-align: left;
   margin-left: -12px;
+  max-width: 100%;
 }
 
 h1 {
@@ -270,6 +271,7 @@ h1 {
   flex-direction: column;
   align-items: flex-start;
   line-height: 0.94;
+  max-width: 100%;
 }
 
 .title-sub {
@@ -281,9 +283,10 @@ h1 {
 }
 
 .title-main {
-  font-size: clamp(4.1rem, 8.2vw, 6.8rem);
+  font-size: clamp(3.3rem, 8.2vw, 6.8rem);
   letter-spacing: -0.02em;
   color: #ffffff;
+  max-width: 100%;
   text-shadow:
     0 6px 28px rgba(0, 0, 0, 0.5),
     0 0 32px rgba(234, 38, 116, 0.4);
@@ -328,6 +331,7 @@ h1 {
   grid-template-columns: repeat(4, minmax(66px, 84px));
   gap: 10px;
   margin: 22px 0 24px;
+  max-width: 100%;
 }
 
 .countdown div {
@@ -362,7 +366,7 @@ h1 {
   border-radius: 10px;
   background: var(--gold);
   color: #160a38;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 700;
   box-shadow: 0 12px 28px -8px rgba(255, 201, 40, 0.65);
   transition:
@@ -1183,25 +1187,70 @@ body.intro-on {
 }
 
 @media (max-width: 860px) {
+  .hero {
+    padding: 32px 16px 48px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 32px;
+    gap: 22px;
   }
   .hero-copy {
     align-items: center;
     text-align: center;
     margin-left: 0;
+    width: 100%;
   }
   h1 {
     align-items: center;
+    width: 100%;
+  }
+  .title-sub {
+    font-size: clamp(1.1rem, 4.4vw, 1.5rem);
+  }
+  .title-main {
+    font-size: clamp(2.8rem, 13.5vw, 4.2rem);
+    letter-spacing: -0.03em;
+  }
+  .title-year {
+    font-size: clamp(1.65rem, 7.5vw, 2.3rem);
+    padding: 4px 18px;
+  }
+  .slogan {
+    margin-top: 14px;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
+    letter-spacing: 0.1em;
+  }
+  .date-badge {
+    margin-top: 10px;
+    font-size: clamp(0.88rem, 3.8vw, 1.05rem);
+    padding: 5px 14px;
+  }
+  .countdown {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 360px;
+    gap: 8px;
+    margin: 16px 0 18px;
+  }
+  .countdown div {
+    padding: 9px 4px;
+  }
+  .countdown b {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+  .btn-hero {
+    padding: 11px 24px;
+    font-size: 0.9rem;
   }
   .hero-mascot {
     order: -1;
+    padding-top: 6px;
     padding-right: 0;
+    width: 100%;
   }
   .mascot-ring {
-    width: min(74vw, 340px);
+    width: min(64vw, 270px);
   }
 }
 
@@ -1586,10 +1635,10 @@ body::after {
   border-bottom: 0;
 }
 .hero-bubble {
-  top: 6%;
-  right: 6%;
+  top: 4%;
+  right: -6%;
   rotate: 6deg;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   background: var(--gold);
   z-index: 3;
 }
@@ -1734,7 +1783,10 @@ footer {
     padding-right: 26px;
   }
   .hero-bubble {
-    right: 4%;
+    top: -6px;
+    right: -4%;
+    font-size: 0.82rem;
+    padding: 5px 12px;
   }
 }
 
@@ -2105,7 +2157,6 @@ footer {
 }
 
 /* ===== v2033: new Panel + Website Team layouts ===== */
-/* Panel: leaders side by side with a medal, ribbon title, staggered numbered assistants */
 .leaders {
   align-items: center;
   gap: 30px;
@@ -2203,7 +2254,7 @@ footer {
   text-shadow: 0 0 14px rgba(255, 201, 40, 0.6);
 }
 
-/* Website team: code-editor window cards */
+/* Website team */
 .web-team {
   align-items: center;
   gap: 26px;
@@ -2238,82 +2289,6 @@ footer {
     0 0 46px -4px rgba(255, 201, 40, 0.6),
     0 24px 40px -20px #000;
 }
-.win-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 10px 16px;
-  background: linear-gradient(90deg, var(--pink), #b81959);
-}
-.win-bar i {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-}
-.win-bar i:nth-child(2) {
-  background: var(--gold);
-}
-.win-bar i:nth-child(3) {
-  background: #5cf2a4;
-}
-.win-bar span {
-  margin-left: auto;
-  font:
-    600 0.75rem ui-monospace,
-    Consolas,
-    monospace;
-  color: #fff;
-  opacity: 0.9;
-}
-.win-body {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 26px 24px;
-}
-.web-person .circle-photo {
-  flex: none;
-  width: 132px;
-  height: 132px;
-  margin: 0;
-}
-.web-person:hover .circle-photo {
-  transform: none;
-}
-.web-person figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.web-person b {
-  font-family: "Anton", Impact, sans-serif;
-  font-weight: 400;
-  font-size: 1.6rem;
-  letter-spacing: 0.03em;
-  line-height: 1.1;
-}
-.web-person figcaption > span {
-  margin: 0 0 8px;
-  font-size: 0.88rem;
-}
-.web-person code {
-  font:
-    500 0.76rem/1.5 ui-monospace,
-    Consolas,
-    monospace;
-}
-.web-person .cm {
-  color: #8a7fb5;
-}
-.web-person .kw {
-  color: #5cf2a4;
-}
-.web-person .kw em {
-  color: var(--gold);
-  font-style: normal;
-}
 .amp {
   font:
     400 3.4rem/1 "Anton",
@@ -2347,10 +2322,6 @@ footer {
     padding: 9px 30px;
     font-size: 1.05rem;
   }
-  .win-body {
-    flex-direction: column;
-    text-align: center;
-  }
   .web-person figcaption {
     align-items: center;
   }
@@ -2365,7 +2336,7 @@ footer {
   bottom: -80px;
 }
 
-/* ===== v2034: strict hierarchy (Director > Secretary > Assistants), no numbering ===== */
+/* ===== v2034: strict hierarchy ===== */
 .people:not(.four) .panel-card {
   width: 290px;
 }
@@ -2391,8 +2362,7 @@ footer {
   bottom: -24px;
 }
 
-/* ===== v2035: Squad poster cards + org-chart bracket; Dev team portrait frames ===== */
-/* Leaders: wide poster cards, Director biggest, Secretary next, Assistants smaller */
+/* ===== v2035: Squad poster cards + Dev team portrait frames ===== */
 .lead .panel-card {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -2448,19 +2418,6 @@ footer {
 .lead.l2 .card-name {
   font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
-.lead .card-name::after {
-  content: "★ ★ ★";
-  margin-top: 12px;
-  font:
-    700 0.95rem "Poppins",
-    sans-serif;
-  letter-spacing: 0.35em;
-  color: var(--gold);
-  text-shadow: 0 0 12px rgba(255, 201, 40, 0.7);
-}
-.lead.l2 .card-name::after {
-  content: "★ ★";
-}
 .lead .role-banner {
   grid-area: role;
   align-self: start;
@@ -2502,7 +2459,6 @@ footer {
   height: 44px;
 }
 
-/* Assistants: org-chart bracket above the row */
 .four {
   position: relative;
   padding-top: 44px;
@@ -2673,67 +2629,7 @@ footer {
   margin-top: 40px;
 }
 
-/* Dev team: smaller, supporting role */
-.web-team {
-  gap: 40px;
-}
-.web-person.dev {
-  width: 176px;
-}
-.web-person.dev::before {
-  left: 12px;
-  top: 12px;
-  right: -12px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 26px) 0,
-    100% 26px,
-    100% 100%,
-    26px 100%,
-    0 calc(100% - 26px)
-  );
-}
-.dev-photo {
-  padding: 4px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 26px) 0,
-    100% 26px,
-    100% 100%,
-    26px 100%,
-    0 calc(100% - 26px)
-  );
-}
-.dev-photo img {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 23px) 0,
-    100% 23px,
-    100% 100%,
-    23px 100%,
-    0 calc(100% - 23px)
-  );
-}
-.chip {
-  top: -12px;
-  left: -12px;
-  padding: 4px 9px;
-  font-size: 0.7rem;
-}
-.web-person.dev figcaption {
-  margin-top: 30px;
-}
-.web-person.dev figcaption b {
-  font-size: 1.2rem;
-}
-.web-person.dev figcaption > span {
-  font-size: 0.78rem;
-}
-.amp {
-  font-size: 2.4rem;
-}
-
-/* ===== v2036: no stars, compact assistants grid, smaller dev team ===== */
+/* ===== v2036: compact assistants grid & larger dev team ===== */
 .lead .card-name::after,
 .lead.l2 .card-name::after {
   content: none !important;
@@ -2742,7 +2638,6 @@ footer {
   justify-content: center;
 }
 
-/* Assistants: 2x2 compact poster cards, same visual language as the leaders */
 .four {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 350px));
@@ -2844,7 +2739,6 @@ footer {
   }
 }
 
-/* Dev team: larger portrait frames */
 .web-team {
   gap: 48px;
 }
@@ -2922,9 +2816,8 @@ footer {
   white-space: nowrap;
   font-size: 0.66rem;
 }
-/* ===== v2037: bigger centered names/roles, bigger assistants in one row, better mobile ===== */
 
-/* Leaders (Director + Secretary): bigger, centered name and position */
+/* ===== v2037: centered names/roles & responsive assistants grid ===== */
 .lead .card-name {
   align-items: center;
   justify-content: center;
@@ -2949,7 +2842,6 @@ footer {
   font-size: 0.95rem;
 }
 
-/* Assistants: 4 in a single row, vertical cards with bigger photos */
 .four {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 1200px;
@@ -2992,7 +2884,6 @@ footer {
   clip-path: none;
 }
 
-/* Tablet: 2 per row */
 @media (max-width: 900px) {
   .four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3000,7 +2891,6 @@ footer {
   }
 }
 
-/* Phone: one big card per row so photos are clearly visible */
 @media (max-width: 560px) {
   .four {
     grid-template-columns: minmax(0, 1fr);
@@ -3021,7 +2911,8 @@ footer {
     padding: 9px 22px;
   }
 }
-/* ===== v2038: bigger, centered Sports Secretary (and Director) ===== */
+
+/* ===== v2038: Sports Secretary & Director layout ===== */
 @media (min-width: 721px) {
   .lead.l1 .panel-card {
     width: min(780px, 100%);
@@ -3129,7 +3020,7 @@ footer {
   }
 }
 
-/* ===== v2044: full-screen Shekru fit, balanced hero fonts, continuous tickers & zig-zag shots ===== */
+/* ===== v2046: crisp mobile centering, non-clipped title & bubble, continuous tickers & zig-zag shots ===== */
 .ticker-track {
   display: flex;
   width: max-content;
@@ -3164,6 +3055,34 @@ footer {
 .btn-hero {
   font-size: 0.96rem;
   padding: 13px 30px;
+}
+
+@media (max-width: 860px) {
+  .title-sub {
+    font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+  }
+  .title-main {
+    font-size: clamp(2.65rem, 12.8vw, 4rem);
+    letter-spacing: -0.03em;
+  }
+  .title-year {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    padding: 4px 18px;
+  }
+  .slogan {
+    font-size: clamp(1.15rem, 4.8vw, 1.45rem);
+  }
+  .date-badge {
+    font-size: clamp(0.88rem, 3.6vw, 1.05rem);
+    padding: 5px 14px;
+  }
+  .countdown b {
+    font-size: clamp(1.35rem, 5.8vw, 1.75rem);
+  }
+  .btn-hero {
+    font-size: 0.92rem;
+    padding: 11px 24px;
+  }
 }
 
 .lead.l2 .panel-card {
