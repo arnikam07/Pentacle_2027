@@ -33,6 +33,24 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }, 8000);
 })();
 
+// Keep ticker ribbons seamless & continuous across wide viewports
+(function () {
+  $$(".ticker-track").forEach((track) => {
+    const spans = [...track.querySelectorAll("span")];
+    if (!spans.length) return;
+    const baseText = spans[0].textContent.trim();
+    const unit = baseText + " ✦ ";
+    const targetWidth = Math.max(window.innerWidth * 2, 2400);
+
+    spans.forEach((span) => {
+      span.textContent = unit;
+      while (span.scrollWidth < targetWidth) {
+        span.textContent += unit;
+      }
+    });
+  });
+})();
+
 // Keep gallery zig-zag (up/down) alternating across any number of added photos & sync loop group
 (function () {
   const groups = $$("#galleryTrack .carousel-group");
