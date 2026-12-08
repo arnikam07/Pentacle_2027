@@ -159,7 +159,7 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// Toast helper & fallback for missing rulebook or hash-only register links
+// Toast helper, register fallback & email copy helper
 let timer;
 function showToast(msg) {
   const t = $("#toast");
@@ -177,6 +177,23 @@ $$(".register").forEach((btn) =>
     showToast(`${btn.dataset.sport} registration opens soon`);
   }),
 );
+
+$$('a[href^="mailto:"]').forEach((mailLink) => {
+  mailLink.addEventListener("click", () => {
+    const email = mailLink
+      .getAttribute("href")
+      .replace(/^mailto:/i, "")
+      .split("?")[0];
+    if (!email) return;
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      navigator.clipboard.writeText(email).catch(() => {});
+    }
+    showToast(`Email: ${email} (copied)`);
+  });
+});
 
 // Gallery Lightbox (with Safari fallback if showModal isn't supported)
 const box = $("#lightbox");
