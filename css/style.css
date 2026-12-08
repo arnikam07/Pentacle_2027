@@ -146,7 +146,8 @@ h3,
   justify-content: space-between;
   min-height: 76px;
   padding: 10px 5vw;
-  background: rgba(18, 8, 46, 0.92);
+  background: rgba(18, 8, 46, 0.94);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
@@ -532,6 +533,7 @@ h1 {
   width: 100%;
   padding: 30px 24px 24px;
   border-radius: 20px;
+  background: var(--surface);
   background:
     radial-gradient(
       circle at var(--mx) var(--my),
@@ -539,7 +541,9 @@ h1 {
       transparent 68%
     ),
     var(--surface);
-  border: 2px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border: 2px solid var(--c);
+  border-color: color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 18px 34px -22px rgba(0, 0, 0, 0.85);
   box-shadow:
     0 0 28px -10px color-mix(in srgb, var(--c) 65%, transparent),
     0 18px 34px -22px rgba(0, 0, 0, 0.85);
@@ -607,6 +611,7 @@ h1 {
 
 .card:hover h3,
 .card.lit h3 {
+  text-shadow: 0 0 18px var(--c);
   text-shadow: 0 0 18px color-mix(in srgb, var(--c) 70%, transparent);
 }
 
@@ -645,13 +650,15 @@ h1 {
 
 .btn-line {
   background: transparent;
-  border: 1.5px solid color-mix(in srgb, var(--c) 65%, transparent);
+  border: 1.5px solid var(--c);
+  border-color: color-mix(in srgb, var(--c) 65%, transparent);
   color: #ffffff;
 }
 
 .btn-line:hover {
   border-color: var(--c);
   color: var(--c);
+  background: rgba(255, 255, 255, 0.08);
   background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 
@@ -1075,7 +1082,7 @@ footer {
   position: fixed;
   left: 50%;
   bottom: 22px;
-  translate: -50% 20px;
+  transform: translate(-50%, 20px);
   width: max-content;
   max-width: 92vw;
   padding: 11px 20px;
@@ -1093,7 +1100,7 @@ footer {
 .toast.show {
   opacity: 1;
   visibility: visible;
-  translate: -50% 0;
+  transform: translate(-50%, 0);
 }
 
 /* Intro Video */
@@ -1149,16 +1156,15 @@ body.intro-on {
 
 .reveal {
   opacity: 0;
-  translate: 0 20px;
+  transform: translateY(20px);
 }
 
 .reveal.in {
   opacity: 1;
-  translate: 0 0;
+  transform: translateY(0);
   transition:
     opacity 0.6s var(--d),
-    translate 0.6s var(--d),
-    transform 0.25s ease,
+    transform 0.6s var(--d),
     border-color 0.25s ease;
 }
 
@@ -1457,7 +1463,7 @@ body::after {
   position: absolute;
   left: 50%;
   top: 50%;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   z-index: 0;
   font:
     400 clamp(7rem, 24vw, 22rem)/1 "Anton",
@@ -1507,7 +1513,7 @@ body::after {
   width: 70px;
   height: 140px;
   color: rgba(234, 38, 116, 0.55);
-  rotate: -14deg;
+  transform: rotate(-14deg);
   filter: drop-shadow(0 0 14px rgba(234, 38, 116, 0.7));
 }
 .d:nth-child(2) {
@@ -1516,8 +1522,7 @@ body::after {
   width: 84px;
   height: 168px;
   color: rgba(255, 201, 40, 0.45);
-  rotate: 18deg;
-  scale: -1 1;
+  transform: rotate(18deg) scale(-1, 1);
   filter: drop-shadow(0 0 14px rgba(255, 201, 40, 0.6));
 }
 .d:nth-child(3) {
@@ -1526,7 +1531,7 @@ body::after {
   width: 300px;
   height: 300px;
   color: rgba(234, 38, 116, 0.22);
-  rotate: 20deg;
+  transform: rotate(20deg);
 }
 .d:nth-child(4) {
   right: -70px;
@@ -1534,7 +1539,7 @@ body::after {
   width: 260px;
   height: 260px;
   color: rgba(167, 123, 255, 0.22);
-  rotate: -30deg;
+  transform: rotate(-30deg);
 }
 .hero > .deco {
   z-index: 1;
@@ -1562,13 +1567,13 @@ body::after {
   color: #d9d0f2;
 }
 .card:nth-child(odd) {
-  rotate: -1.2deg;
+  transform: rotate(-1.2deg);
 }
 .card:nth-child(even) {
-  rotate: 1.2deg;
+  transform: rotate(1.2deg);
 }
 .card:hover {
-  rotate: 0deg;
+  transform: rotate(0deg);
 }
 
 /* Zig-zag dividers */
@@ -1637,7 +1642,7 @@ body::after {
 .hero-bubble {
   top: 4%;
   right: -6%;
-  rotate: 6deg;
+  transform: rotate(6deg);
   font-size: 0.92rem;
   background: var(--gold);
   z-index: 3;
@@ -1674,20 +1679,20 @@ body::after {
 .peek.r {
   right: -26px;
   bottom: -34px;
-  rotate: -10deg;
+  transform: rotate(-10deg);
 }
 .peek.l {
   left: -26px;
   bottom: -34px;
-  rotate: 10deg;
+  transform: rotate(10deg);
 }
 .peek.l img {
-  scale: -1 1;
+  transform: scale(-1, 1);
 }
 .peek.l .bubble {
   left: auto;
   right: -60px;
-  rotate: 4deg;
+  transform: rotate(4deg);
 }
 footer {
   position: relative;
@@ -1750,12 +1755,12 @@ footer {
 
 @keyframes bob {
   50% {
-    translate: 0 -6px;
+    transform: translateY(-6px);
   }
 }
 @keyframes spin {
   to {
-    rotate: 360deg;
+    transform: rotate(360deg);
   }
 }
 @media (max-width: 900px) {
@@ -1904,7 +1909,7 @@ footer {
   position: absolute;
   left: 50%;
   border-radius: 50%;
-  translate: -50% -50%;
+  transform: translate(-50%, -50%);
   background: repeating-radial-gradient(
     circle,
     transparent 0 34px,
@@ -2032,7 +2037,7 @@ footer {
 @keyframes twinkle {
   50% {
     opacity: 0.35;
-    scale: 0.7;
+    transform: scale(0.7);
   }
 }
 @media (max-width: 720px) {
@@ -2097,13 +2102,12 @@ footer {
 .fig.f1 {
   left: 2%;
   top: 6%;
-  rotate: -6deg;
+  transform: rotate(-6deg);
 }
 .fig.f2 {
   right: 2%;
   top: 22%;
-  scale: -1 1;
-  rotate: 4deg;
+  transform: scale(-1, 1) rotate(4deg);
 }
 .fig.f3 {
   left: 3%;
@@ -2112,7 +2116,7 @@ footer {
 .fig.f4 {
   right: 2%;
   top: 60%;
-  scale: -1 1;
+  transform: scale(-1, 1);
 }
 @media (max-width: 1180px) {
   .pan-fx .fig {
@@ -2165,13 +2169,13 @@ footer {
   width: 300px;
 }
 .leaders .panel-card:first-child {
-  rotate: -1.5deg;
+  transform: rotate(-1.5deg);
 }
 .leaders .panel-card:last-child {
-  rotate: 1.5deg;
+  transform: rotate(1.5deg);
 }
 .leaders .panel-card:hover {
-  rotate: 0deg;
+  transform: rotate(0deg);
 }
 .medal {
   display: grid;
@@ -2278,13 +2282,13 @@ footer {
     box-shadow 0.25s ease;
 }
 .web-person:nth-of-type(1) {
-  rotate: -1.5deg;
+  transform: rotate(-1.5deg);
 }
 .web-person:nth-of-type(2) {
-  rotate: 1.5deg;
+  transform: rotate(1.5deg);
 }
 .web-person:hover {
-  translate: 0 -6px;
+  transform: translateY(-6px);
   box-shadow:
     0 0 46px -4px rgba(255, 201, 40, 0.6),
     0 24px 40px -20px #000;
@@ -2326,7 +2330,7 @@ footer {
     align-items: center;
   }
   .web-person {
-    rotate: 0deg !important;
+    transform: rotate(0deg) !important;
   }
   .amp {
     display: none;
@@ -2469,7 +2473,7 @@ footer {
   position: absolute;
   top: 0;
   left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
   width: calc(3 * 280px + 3px);
   height: 44px;
   pointer-events: none;
@@ -2496,12 +2500,12 @@ footer {
   border: 0;
   box-shadow: none;
   overflow: visible;
-  rotate: 0deg;
+  transform: rotate(0deg);
   text-align: center;
 }
 .web-person.dev:hover {
   box-shadow: none;
-  translate: 0 -8px;
+  transform: translateY(-8px);
 }
 .web-person.dev::before {
   content: "";
@@ -2564,7 +2568,7 @@ footer {
     Consolas,
     monospace;
   box-shadow: 0 8px 20px rgba(234, 38, 116, 0.6);
-  rotate: -8deg;
+  transform: rotate(-8deg);
 }
 .web-person.dev figcaption {
   margin-top: 24px;
@@ -2651,7 +2655,7 @@ footer {
   display: block;
   top: 0;
   left: 50%;
-  translate: -50% 0;
+  transform: translateX(-50%);
   width: 3px;
   height: 34px;
   background: linear-gradient(var(--gold), var(--pink));
@@ -2723,7 +2727,7 @@ footer {
   z-index: 1;
 }
 .four .panel-card:hover {
-  translate: 0 -4px;
+  transform: translateY(-4px);
 }
 @media (max-width: 1180px) {
   .four::before {
@@ -3020,7 +3024,7 @@ footer {
   }
 }
 
-/* ===== v2046: crisp mobile centering, non-clipped title & bubble, continuous tickers & zig-zag shots ===== */
+/* ===== v2047: iOS/macOS Safari compatibility, crisp mobile centering & continuous tickers ===== */
 .ticker-track {
   display: flex;
   width: max-content;

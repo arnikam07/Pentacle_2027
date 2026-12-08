@@ -2,35 +2,58 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Intro video (assets/video/intro.mp4). If missing or blocked, the site opens directly.
+// Intro video (assets/video/intro.mp4). Non-blocking on iOS/macOS Safari: opens site immediately if video cannot play.
 (function () {
   const intro = $("#intro"),
     video = $("#introVideo");
   if (!intro || !video) return;
   let done = false;
+  let started = false;
+
   function finish() {
     if (done) return;
     done = true;
-    video.pause();
+    try {
+      video.pause();
+    } catch (_) {}
     intro.classList.add("hide");
-    setTimeout(() => {
-      intro.remove();
-      document.body.classList.remove("intro-on");
-    }, 500);
+    document.body.classList.remove("intro-on");
+    setTimeout(() => intro.remove(), 500);
   }
-  document.body.classList.add("intro-on");
+
+  video.addEventListener("playing", () => {
+    if (done) return;
+    started = true;
+    document.body.classList.add("intro-on");
+  });
   video.addEventListener("ended", finish);
   video.addEventListener("error", finish);
-  $("#skipBtn").addEventListener("click", finish);
-  $("#soundBtn").addEventListener("click", (e) => {
-    video.muted = !video.muted;
-    e.target.textContent = video.muted ? "Sound on" : "Sound off";
+  video.addEventListener("stalled", () => {
+    if (!started) finish();
   });
+
+  const skipBtn = $("#skipBtn");
+  const soundBtn = $("#soundBtn");
+  if (skipBtn) skipBtn.addEventListener("click", finish);
+  if (soundBtn) {
+    soundBtn.addEventListener("click", (e) => {
+      video.muted = !video.muted;
+      e.target.textContent = video.muted ? "Sound on" : "Sound off";
+    });
+  }
+
+  video.muted = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
   video.src = "assets/video/intro.mp4";
-  video.play().catch(finish);
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(finish);
+  }
+
   setTimeout(() => {
-    if (video.currentTime === 0) finish();
-  }, 8000);
+    if (!started || video.currentTime === 0) finish();
+  }, 1500);
 })();
 
 // Keep ticker ribbons seamless & continuous across wide viewports
@@ -136,21 +159,26 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-// Toast fallback if a register link is still a hash anchor
+// Toast helper & fallback for missing rulebook or hash-only register links
 let timer;
+function showToast(msg) {
+  const t = $("#toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(timer);
+  timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
 $$(".register").forEach((btn) =>
   btn.addEventListener("click", (e) => {
     if (btn.getAttribute("href") !== "#sports") return;
     e.preventDefault();
-    const t = $("#toast");
-    t.textContent = `${btn.dataset.sport} registration opens soon`;
-    t.classList.add("show");
-    clearTimeout(timer);
-    timer = setTimeout(() => t.classList.remove("show"), 2500);
+    showToast(`${btn.dataset.sport} registration opens soon`);
   }),
 );
 
-// Gallery Lightbox
+// Gallery Lightbox (with Safari fallback if showModal isn't supported)
 const box = $("#lightbox");
 document.addEventListener("click", (e) => {
   const shot = e.target.closest(".shot");
@@ -158,11 +186,18 @@ document.addEventListener("click", (e) => {
   const src = shot.querySelector("img")?.getAttribute("src");
   if (!src) return;
   box.querySelector("img").src = src;
-  box.showModal();
+  if (typeof box.showModal === "function") {
+    box.showModal();
+  } else {
+    box.setAttribute("open", "");
+  }
 });
 if (box) {
   box.addEventListener("click", (e) => {
-    if (e.target.tagName !== "IMG") box.close();
+    if (e.target.tagName !== "IMG") {
+      if (typeof box.close === "function") box.close();
+      else box.removeAttribute("open");
+    }
   });
 }
 
@@ -258,7 +293,7 @@ if (!calm) {
     bits.forEach(({ el, s, sec }) => {
       const r = sec.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
-      el.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * s}px`;
+      el.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * s}px)`;
     });
   };
   addEventListener(
